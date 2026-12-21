@@ -4,7 +4,7 @@ Portal común de las apps de asignatura con IA hechas con el profesorado de la U
 
 La página reúne:
 
-- **AprendIA**, la app para el profesorado que convierte el curso «Del prompt al DOI» ([pdi_ia2027](https://fborrasumh.github.io/pdi_ia2027/)) en retos con un tutor de IA socrático, comparada con el curso en directo. Se publica en `https://campusia-hub.github.io/aprendia/`.
+- **AprendIA**, la app para el profesorado que convierte el curso «Del prompt al DOI» ([pdi_ia2027](https://fborrasumh.github.io/pdi_ia2027/)) en retos con un tutor de IA que guía paso a paso, comparada con el curso en directo. Se publica en `https://campusia-hub.github.io/aprendia/`.
 - **El catálogo** de apps de asignatura (galería curada), filtrable por universidad.
 - **Los portales por titulación** (`campusia-*`) y el catálogo general [Herramientas IA para la academia](https://fborrasumh.github.io/ia/).
 
