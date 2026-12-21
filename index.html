@@ -1,0 +1,4109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F2237">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="CampusIA: apps de aprendizaje con IA para asignaturas de la UMH, la UPEC y la UNPHU, hechas con su profesorado. En el navegador, de código abierto y citables con DOI. Y AprendIA: aprende a usarlas como las usarán tus estudiantes.">
+<title>CampusIA · Apps de asignatura con IA, hechas con el profesorado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+
+:root{--tinta:#0F2237;--acero:#2E4B6B;--gris:#4F6782;--papel:#F3F6FA;--linea:#D8E0E9;--linea-2:#E8EEF4;--verde:#439040;--verde-osc:#2E6E2C;--verde-claro:#8FD48C;--brasa:#439040;--brasa-osc:#2E6E2C;--forjado:#0E7C6B;--forjado-suave:#E0F3EE;--r:16px;
+--display:"Bricolage Grotesque",Georgia,serif;--texto:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--sombra:0 1px 0 rgba(15,34,55,.05),0 14px 34px -22px rgba(15,34,55,.45)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 var(--texto)}
+a{color:inherit}.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--tinta);color:#fff;position:sticky;top:0;z-index:5}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px var(--display);text-decoration:none;color:#fff}.logo em{font-style:normal;color:var(--verde-claro)}.anv{width:36px;height:36px;border-radius:9px;display:block;background:var(--verde)}
+.lang{background:transparent;color:#fff;border:1px solid #3A5573;border-radius:10px;padding:7px 10px;font:600 14px var(--texto)}.lang option{color:var(--tinta)}
+.hero{margin:28px 0 8px;border-radius:24px;background:radial-gradient(600px 300px at 92% 10%,rgba(67,144,64,.55),transparent 70%),radial-gradient(500px 260px at 55% 110%,rgba(67,144,64,.30),transparent 70%),var(--tinta);color:#fff;padding:44px 38px 36px;box-shadow:var(--sombra)}
+.eyebrow{margin:0 0 12px;font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#C3D3E2}
+h1{margin:0;font:800 clamp(32px,5vw,54px)/1.05 var(--display);letter-spacing:-.02em;max-width:20ch}h1 em{font-style:normal;color:var(--verde-claro)}
+.lede{margin:16px 0 0;max-width:64ch;color:#D9E4EE;font-size:17.5px}
+.puntos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:#C3D3E2;font-size:14.5px}.puntos li{display:flex;gap:7px;align-items:center}.puntos .i{color:var(--verde-claro)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:30px 0 14px}.bar h2{margin:0;font:800 26px var(--display)}
+.buscar{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:0 12px;min-width:min(100%,320px)}.buscar input{border:0;outline:0;font:15px var(--texto);padding:11px 0;width:100%;background:transparent;color:var(--tinta)}.buscar:focus-within{border-color:var(--brasa);box-shadow:0 0 0 3px rgba(67,144,64,.22)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.app{background:#fff;border:1px solid var(--linea-2);border-radius:var(--r);box-shadow:var(--sombra);padding:22px;display:flex;flex-direction:column;gap:12px}
+.app-h{display:flex;gap:14px;align-items:flex-start}.app-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c,#E4572E);color:#fff;flex:none}.app-ico .i{width:24px;height:24px}
+.app h3{margin:0;font:800 22px/1.15 var(--display)}.app .asig{margin:3px 0 0;color:var(--gris);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font:700 11.5px var(--texto);border-radius:999px;padding:3px 10px;background:var(--linea-2);color:var(--acero)}.chip.ok{background:#E3F1E2;color:#245722}
+.app p.desc{margin:0;color:#24384F;font-size:15px}
+.autores{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--gris);display:grid;gap:3px}.autores b{color:var(--tinta);font-weight:600}.autores a{font:600 12px var(--mono);color:var(--verde-osc);text-decoration:none}.autores a:hover{text-decoration:underline}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:11px;padding:10px 15px;font:700 14.5px var(--texto);text-decoration:none;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;min-height:44px}.btn:hover{border-color:var(--acero)}
+.btn.pri{background:var(--brasa-osc);border-color:var(--brasa-osc);color:#fff}.btn.pri:hover{background:#245722}
+.doi{font:600 12px var(--mono);color:var(--gris)}.doi a{color:var(--verde-osc)}
+.vacio{padding:30px;text-align:center;color:var(--gris);background:#fff;border-radius:var(--r);border:1px dashed var(--linea)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:34px 0 0}.info div{background:#fff;border-radius:var(--r);border:1px solid var(--linea-2);padding:18px}.info h3{margin:0 0 6px;font:700 17px var(--display)}.info p{margin:0;font-size:14.5px;color:#33485F}
+footer{padding:20px 20px 40px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}footer p{margin:0}footer a{color:var(--verde-osc)}
+:focus-visible{outline:3px solid #1F6FEB;outline-offset:2px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.hero{padding:30px 22px 26px}.top .wrap{height:56px}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ── sección «La clave de IA» ── */
+.tabs button[aria-selected="false"] small{opacity:1}
+.clave{margin-top:48px}.clave ol{padding-left:0;margin-bottom:0}
+.clave { --bg:#F3F6FA; --surface:#FFFFFF; --border:#D8E0E9; --border-strong:#C4D0DC; --text:#0F2237; --muted:#4F6782; --radius:14px; --doc:#2E6E2C; }
+.clave *, .clave *::before { box-sizing: border-box; } .clave h2, .clave h3, .clave h4, .clave ol, .clave p { margin-top: 0; }
+.clave { max-width: 1060px; margin: 0 auto; padding: 0 24px 72px; }
+.clave h2 { font-family: var(--display); font-size: 1.7rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 10px; }
+.clave h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+.clave p { font-size: 15px; line-height: 1.6; color: #3a3934; margin-bottom: 12px; }
+.clave .lead { font-size: 16px; max-width: 46em; margin-bottom: 28px; }
+.clave a { color: var(--doc); }
+.clave b { color: var(--text); }
+.clave code { background: #efeee9; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+.clave-bloque { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; }
+.clave-dos { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; margin-bottom: 20px; }
+.clave-dos .clave-bloque { margin-bottom: 0; }
+.clave ul { padding-left: 1.2em; font-size: 15px; line-height: 1.6; color: #3a3934; }
+.clave li { margin-bottom: 6px; }
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 0.5px solid var(--border-strong); border-radius: 99px; background: var(--bg); margin-bottom: 16px; }
+.tabs button { font: 600 13px/1 var(--texto); padding: 9px 14px; border: 0; border-radius: 99px; background: none; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--text); color: #fff; }
+.tabs small { font-weight: 400; opacity: .75; }
+.guia ol { list-style: none; counter-reset: p; }
+.guia li { counter-increment: p; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); margin: 0; }
+.guia li::before { content: counter(p); width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--doc); color: var(--doc); display: grid; place-items: center; font: 700 12px/1 var(--texto); }
+.guia .ir { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14px; }
+.peldanos { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; align-items: end; margin-top: 8px; }
+.peldano { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius); border: 0.5px solid var(--border); background: var(--bg); }
+.peldano:nth-child(1) { min-height: 200px; }
+.peldano:nth-child(2) { min-height: 230px; background: #EAF4E9; border-color: #CFE6CE; }
+.peldano:nth-child(3) { min-height: 260px; background: #D4EAD3; border-color: #B7DAB5; }
+.peldano:nth-child(4) { min-height: 290px; background: var(--doc); border-color: var(--doc); color: #fff; }
+.peldano:nth-child(4) p, .peldano:nth-child(4) small { color: #E6F3E5; }
+.peldano h4 { font-family: var(--display); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.peldano p { font-size: 13px; margin: 0; }
+.peldano .precio { margin-top: auto; padding-top: 12px; font: 800 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.peldano small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.peldano .ojo { display: block; margin-top: 6px; font-size: 11.5px; font-style: italic; opacity: .85; }
+.escalera-pie { margin: 10px 0 0 !important; font-size: 12.5px !important; color: var(--muted) !important; }
+.clave-tres { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.clave-tres .clave-bloque { margin-bottom: 0; }
+.clave-tres p { font-size: 14px; margin: 0; }
+@media (max-width: 800px) {
+  .clave-dos, .clave-tres { grid-template-columns: 1fr; }
+  .peldanos { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .peldano:nth-child(n) { min-height: 0; }
+}
+@media (max-width: 480px) { .peldanos { grid-template-columns: 1fr; } }
+
+
+/* ── CampusIA hub: la paleta base (azul tinta y verde) ── */
+.logo-m{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--verde);color:#fff;font:800 17px var(--display)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.filtros button{font:600 13.5px var(--texto);border:1.5px solid var(--linea);background:#fff;color:var(--acero);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}.filtros button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.grupo{margin:26px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.grupo h3{margin:0;font:800 20px var(--display)}.grupo span{color:var(--gris);font-size:14px}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.autores summary{cursor:pointer;font-weight:600;color:var(--verde-osc);padding:6px 0}.autores details ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}.autores a{white-space:nowrap}.autores-t{margin:0 0 -6px;font:600 12.5px var(--texto);color:var(--acero)}
+.app .tit{margin:0;font-size:13.5px;color:var(--gris)}
+.diseno{margin:34px 0 0;background:#fff;border:1px solid var(--linea-2);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sombra)}.diseno h2{margin:0 0 8px;font:800 22px var(--display)}.diseno ol{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px;color:#24384F}.diseno p{margin:8px 0 0;font-size:14.5px;color:#24384F}.diseno a{color:var(--verde-osc)}
+.aviso{margin-top:6px}
+/* AprendIA frente a «Del prompt al DOI» */
+.aprende{margin:30px 0 0;background:#fff;border:1px solid var(--linea-2);border-radius:24px;padding:28px 28px 24px;box-shadow:var(--sombra)}
+.aprende .eyebrow{color:var(--verde-osc)}.aprende h2{margin:0;font:800 clamp(26px,3.6vw,36px)/1.1 var(--display);letter-spacing:-.01em;max-width:26ch}.aprende h2 em{font-style:normal;color:var(--verde-osc)}
+.aprende .intro{margin:12px 0 0;max-width:70ch;font-size:16.5px;color:#24384F}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin:22px 0 0;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea-2)}
+.cmp thead th{font:700 15px var(--display);border-bottom:2px solid var(--linea)}
+.cmp thead th small{display:block;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:3px}
+.cmp tbody th{font:600 13.5px var(--texto);color:var(--acero);width:17%}
+.cmp td.nuevo,.cmp th.nuevo{background:var(--forjado-suave)}.cmp thead th.nuevo{border-radius:12px 12px 0 0}
+.cmp td{color:#24384F}
+.aprende .cierre{margin:18px 0 0;padding:14px 16px;border-left:5px solid var(--verde);background:var(--papel);border-radius:0 12px 12px 0;font-size:15.5px;color:var(--tinta)}
+.aprende .acciones{margin-top:18px}.aprende .fecha{font:600 12.5px var(--mono);color:var(--gris);align-self:center}
+@media(max-width:700px){.cmp thead{display:none}.cmp tr{display:grid;margin-bottom:12px}.cmp tbody th{width:auto;border:0;padding-bottom:2px}.cmp td{border:0;padding:6px 14px}.cmp td::before{content:attr(data-col);display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}}
+.portales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0 0}
+.portales a{display:block;background:#fff;border:1px solid var(--linea-2);border-radius:14px;padding:14px 16px;text-decoration:none;box-shadow:var(--sombra)}.portales a:hover{border-color:var(--acero)}.portales b{display:block;font:700 16px var(--display)}.portales span{font-size:13.5px;color:var(--gris)}
+.galerias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 20px}.galerias div{background:#fff;border:1px solid var(--linea-2);border-radius:var(--r);padding:16px 18px}.galerias h3{margin:0 0 4px;font:700 17px var(--display)}.galerias p{margin:0;font-size:14.5px;color:#33485F}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+</svg>
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="CampusIA"><span class="logo-m" aria-hidden="true">C</span><span>Campus<em>IA</em></span></a>
+<label class="sr" for="lang" data-t="idioma">Idioma</label><select id="lang" class="lang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div></header>
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow" data-t="eyebrow">UMH · UPEC · UNPHU</p>
+  <h1 data-t="h1" data-html>Apps de asignatura con IA, <em>hechas con su profesorado</em></h1>
+  <p class="lede" data-t="lede">Cada app parte de una asignatura real y la firma su profesorado junto a quien la desarrolla. Casos, simuladores, práctica espaciada y un tutor de IA que pregunta antes de explicar. Funcionan en el navegador, sin instalar nada, y son abiertas y citables.</p>
+  <ul class="puntos"><li><svg class="i"><use href="#i-check"/></svg><span data-t="p1" id="p1">94 apps de 3 universidades</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p2">Español, inglés y portugués</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p3">Tus datos se quedan en tu navegador</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p4">Código abierto (MIT) con DOI en Zenodo</span></li></ul>
+</section>
+
+<section class="aprende" aria-labelledby="apT">
+  <p class="eyebrow" data-t="apEy">Para el profesorado · AprendIA</p>
+  <h2 id="apT" data-t="apT" data-html>Aprende a usar la IA <em>como la usarán tus estudiantes</em></h2>
+  <p class="intro" data-t="apI">«Del prompt al DOI» es el curso tal como lo hemos impartido: cuatro sesiones en directo. AprendIA convierte esos mismos materiales y vídeos en una app con un tutor de IA socrático. No cambia lo que aprendes, sino cómo lo aprendes: igual que aprenderán tus estudiantes con la app de tu asignatura.</p>
+  <table class="cmp">
+    <thead><tr><th scope="col"><span class="sr" data-t="cA">Aspecto</span></th><th scope="col"><small data-t="cH1s">Cómo enseñamos</small><span data-t="cH1">Del prompt al DOI</span></th><th scope="col" class="nuevo"><small data-t="cH2s">Cómo enseñaremos</small><span data-t="cH2">AprendIA</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-t="r1">Formato</th><td data-t="r1a" data-col="Del prompt al DOI">Cuatro sesiones en directo de 2,5 h, con fecha y hora.</td><td class="nuevo" data-t="r1b" data-col="AprendIA">Cuatro retos, a tu ritmo y cuando quieras.</td></tr>
+      <tr><th scope="row" data-t="r2">Quién lleva el hilo</th><td data-t="r2a" data-col="Del prompt al DOI">El ponente explica y el grupo sigue.</td><td class="nuevo" data-t="r2b" data-col="AprendIA">Tú resuelves; el tutor pregunta antes de explicar.</td></tr>
+      <tr><th scope="row" data-t="r3">Los vídeos</th><td data-t="r3a" data-col="Del prompt al DOI">La grabación completa de cada sesión.</td><td class="nuevo" data-t="r3b" data-col="AprendIA">Píldoras cortas, cada una en el paso en que hace falta.</td></tr>
+      <tr><th scope="row" data-t="r4">Las dudas</th><td data-t="r4a" data-col="Del prompt al DOI">En el chat de la sesión o por correo, cuando se pueda.</td><td class="nuevo" data-t="r4b" data-col="AprendIA">En el momento, con un tutor que se apoya en los materiales del curso y no se los inventa.</td></tr>
+      <tr><th scope="row" data-t="r5">La IA</th><td data-t="r5a" data-col="Del prompt al DOI">Se explica y se muestra en pantalla.</td><td class="nuevo" data-t="r5b" data-col="AprendIA">La vives: en el primer reto comparas un chat abierto con un tutor estructurado.</td></tr>
+      <tr><th scope="row" data-t="r6">El resultado</th><td data-t="r6a" data-col="Del prompt al DOI">Tu app publicada con DOI, en la sesión 4.</td><td class="nuevo" data-t="r6b" data-col="AprendIA">Tu app publicada con DOI, en el reto 4 con ForjaIA; el código comprueba que está completa antes de entrar en la galería.</td></tr>
+    </tbody>
+  </table>
+  <p class="cierre" data-t="apC">Es lo que proponemos para tus asignaturas: no sustituir la clase, sino dar a cada estudiante un tutor que le haga pensar. Si lo vives primero como estudiante, sabrás qué pedirle a la app de tu asignatura.</p>
+  <div class="acciones"><a class="btn pri" id="apBtn" href="https://campusia-hub.github.io/aprendia/" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg><span data-t="apAbrir">Abrir AprendIA</span></a><a class="btn" href="https://fborrasumh.github.io/pdi_ia2027/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg><span data-t="apCurso">Ver «Del prompt al DOI»</span></a><span class="fecha" id="apFecha" data-t="apFecha">Disponible el 22 de diciembre de 2026</span></div>
+</section>
+
+<div class="bar"><h2 data-t="apps">Apps de asignatura</h2><label class="buscar"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr" data-t="buscarL">Buscar</span><input id="q" type="search" autocomplete="off" placeholder="Buscar por app, asignatura, código o profesorado"></label></div>
+<div class="galerias">
+  <div><h3 data-t="g1t">Galería curada</h3><p data-t="g1">Apps hechas en coautoría con el profesorado de cada asignatura. Son las que ves abajo.</p></div>
+  <div><h3 data-t="g2t">Galería del curso</h3><p data-t="g2">Apps que crean los participantes de «Del prompt al DOI» y AprendIA en su propio GitHub. Entran tras una comprobación automática, con el sello «Hecha en Del prompt al DOI». Pronto aquí.</p></div>
+</div>
+<div class="filtros" role="group" aria-label="Filtrar por universidad" id="filtros"></div>
+<div id="lista" aria-live="polite"></div>
+
+<section class="diseno" aria-labelledby="pT">
+  <h2 id="pT" data-t="pT">Portales por titulación</h2>
+  <p data-t="p0">Algunas titulaciones tienen su propio portal, con una app por asignatura de su plan de estudios.</p>
+  <div class="portales">
+    <a href="https://campusia-mastermedurgencias.github.io/" target="_blank" rel="noopener"><b>CampusIA MedUrgencias</b><span data-t="po1">Máster en Medicina de Urgencias-Emergencias · UMH</span></a>
+    <a href="https://campusia-masterclinicaquirurgica.github.io/" target="_blank" rel="noopener"><b>CampusIA Clínica y Quirúrgica</b><span data-t="po2">Máster en Investigación Clínica y Quirúrgica · UMH</span></a>
+    <a href="https://campusia-biotecnologia-bioingenieria.github.io/" target="_blank" rel="noopener"><b>CampusIA Biotecnología y Bioingeniería</b><span data-t="po3">Máster en Biotecnología y Bioingeniería · UMH</span></a>
+    <a href="https://campusia-emotionmaster.github.io/" target="_blank" rel="noopener"><b>CampusIA EMOTION</b><span data-t="po4">Máster Erasmus Mundus en Salud y Cuidado de la Piel</span></a>
+    <a href="https://campusia-unphu.github.io/" target="_blank" rel="noopener"><b>CampusIA UNPHU</b><span data-t="po5">Universidad Nacional Pedro Henríquez Ureña</span></a>
+    <a href="https://fborrasumh.github.io/ia/" target="_blank" rel="noopener"><b data-t="po6t">Herramientas IA para la academia</b><span data-t="po6">El catálogo completo, también de investigación y gestión</span></a>
+  </div>
+</section>
+
+<section class="diseno" aria-labelledby="dz">
+  <h2 id="dz" data-t="dzT">Cómo se usa la IA: un tutor estructurado, no un chat abierto</h2>
+  <p data-t="dz0">Las apps aplican el diseño de un ensayo aleatorizado con estudiantes de Física de Harvard, que aprendieron más y en menos tiempo con un tutor de IA estructurado que en una clase de aprendizaje activo (Kestin et al., 2025). Ese resultado no se ha comprobado en estas asignaturas. El diseño consiste en esto:</p>
+  <ol>
+    <li data-t="dz1">El tutor te lleva por cada problema paso a paso, en orden, y pregunta antes de explicar.</li>
+    <li data-t="dz2">Sus respuestas se apoyan en soluciones resueltas escritas de antemano y revisadas por el profesorado, así que no tiene que inventarlas.</li>
+    <li data-t="dz3">Lo que se puede comprobar (respuestas, cálculos, escalas, tiempos) lo comprueba el código, no la IA.</li>
+    <li data-t="dz4">Feedback inmediato y tu propio ritmo.</li>
+  </ol>
+  <p data-t="dz5" data-html>Referencia: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports</i>, 15, 17458. <a href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener">doi:10.1038/s41598-025-97652-6</a></p>
+</section>
+<section class="info" aria-label="Información">
+  <div><h3 data-t="i1t">¿Cómo se usan?</h3><p data-t="i1">Abre la app y empieza a practicar: casi todo funciona sin clave. Para activar el tutor de IA, añade tu propia clave (OpenAI, Google Gemini o Anthropic Claude); se guarda solo en tu navegador.</p></div>
+  <div><h3 data-t="i2t">¿Quién las hace?</h3><p data-t="i2">El profesorado de cada asignatura aporta el contenido y lo revisa; Fernando Borrás Rocher (UMH) las desarrolla. Todos firman como autores.</p></div>
+  <div><h3 data-t="i3t">¿Cómo se citan?</h3><p data-t="i3">Cada app tiene autores con ORCID y un DOI de Zenodo. Usa el botón «Cómo citar» de su ficha.</p></div>
+</section>
+</main>
+
+<section class="clave" id="clave" data-lang="es">
+  <h2>La clave de IA, explicada desde cero</h2>
+  <p class="lead">Las apps que usan inteligencia artificial te piden una clave de IA la primera vez. Se consigue en diez minutos y, con un límite de gasto, nunca pagarás más de lo que decidas. Todas las apps de este campus funcionan también sin clave: la clave solo activa el tutor de IA.</p>
+
+  <div class="clave-dos">
+    <div class="clave-bloque">
+      <h3>¿Qué es una clave de API?</h3>
+      <p>Es una contraseña larga que te da una empresa de inteligencia artificial (OpenAI, Google o Anthropic) para que una aplicación pueda pedirle trabajo a su modelo en tu nombre. Piensa en ella como una tarjeta de prepago: la app la usa para encargar el trabajo y el proveedor te cobra solo lo que gastes, normalmente céntimos.</p>
+      <p>No es lo mismo que una suscripción a ChatGPT o a Claude. Esas cuotas mensuales sirven para chatear en su web y no incluyen el uso por API: la clave se crea y se paga aparte, en la plataforma para desarrolladores de cada empresa.</p>
+    </div>
+    <div class="clave-bloque">
+      <h3>Cómo funcionan las apps</h3>
+      <ul>
+        <li>Todo ocurre en tu navegador: no hay que instalar nada ni crear una cuenta.</li>
+        <li>La app envía tu petición directamente a tu proveedor de IA con tu clave y te muestra el resultado. No pasa por ningún servidor intermedio.</li>
+        <li>La clave se guarda en tu navegador y solo se envía a tu proveedor cuando la app le pide trabajo.</li>
+        <li>Muchas apps aceptan OpenAI, Google Gemini o Anthropic Claude; algunas solo OpenAI. La descripción de cada app lo indica.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clave-bloque guia">
+    <h3>Cómo conseguir tu clave</h3>
+    <div class="tabs" role="tablist" aria-label="Proveedor de IA">
+      <button role="tab" aria-selected="true" data-tab="openai">OpenAI <small>vale en todas las apps</small></button>
+      <button role="tab" aria-selected="false" data-tab="gemini" tabindex="-1">Google Gemini</button>
+      <button role="tab" aria-selected="false" data-tab="anthropic" tabindex="-1">Anthropic Claude</button>
+    </div>
+    <div role="tabpanel" data-panel="openai">
+      <ol>
+        <li><div>Entra en <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> y crea una cuenta. Es la plataforma para desarrolladores, distinta de ChatGPT, aunque puedes usar el mismo correo.</div></li>
+        <li><div>En <b>Billing</b>, añade un método de pago y compra un crédito pequeño, por ejemplo 5 €. Es saldo de prepago: cuando se acaba, deja de funcionar sin cobrarte más.</div></li>
+        <li><div>En <b>Limits</b>, fija un límite de gasto mensual bajo. Así controlas lo que puedes gastar como mucho.</div></li>
+        <li><div>En <b>API keys</b>, pulsa <b>Create new secret key</b>. Empieza por <code>sk-</code>. Cópiala en ese momento: no se vuelve a mostrar.</div></li>
+        <li><div>Pégala en la app cuando te la pida.</div></li>
+      </ol>
+      <a class="ir" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Abrir la página de claves de OpenAI</a>
+    </div>
+    <div role="tabpanel" data-panel="gemini" hidden>
+      <ol>
+        <li><div>Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> con tu cuenta de Google.</div></li>
+        <li><div>Acepta las condiciones y pulsa <b>Create API key</b>. Google ofrece una capa gratuita con límites de uso, suficiente para probar.</div></li>
+        <li><div>Copia la clave (empieza por <code>AIza</code>).</div></li>
+        <li><div>Si la usas mucho, la capa gratuita se queda corta: activa la facturación en Google Cloud y fija un presupuesto con alerta.</div></li>
+        <li><div>Pégala en la app, eligiendo Google Gemini como proveedor.</div></li>
+      </ol>
+      <a class="ir" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Abrir Google AI Studio</a>
+    </div>
+    <div role="tabpanel" data-panel="anthropic" hidden>
+      <ol>
+        <li><div>Entra en <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> y crea una cuenta. Es distinta de la suscripción a Claude.</div></li>
+        <li><div>En <b>Billing</b>, compra un crédito pequeño de prepago.</div></li>
+        <li><div>En <b>Limits</b>, fija un límite de gasto mensual.</div></li>
+        <li><div>En <b>API keys</b>, pulsa <b>Create key</b> y cópiala (empieza por <code>sk-ant-</code>).</div></li>
+        <li><div>Pégala en la app, eligiendo Anthropic Claude como proveedor.</div></li>
+      </ol>
+      <a class="ir" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Abrir la consola de Anthropic</a>
+    </div>
+  </div>
+
+  <div class="clave-bloque">
+    <h3>¿Qué modelo elegir?</h3>
+    <p>Con la misma clave puedes usar varios modelos, de menor a mayor capacidad. Se paga por <b>tokens</b> (un token es más o menos tres cuartos de palabra): los de <b>entrada</b> son lo que la app envía al modelo y los de <b>salida</b>, lo que el modelo escribe. Entre el más barato y el más caro de un mismo proveedor el precio puede multiplicarse por cien, así que empieza por el económico y sube solo si el resultado no te convence.</p>
+    <div class="tabs" role="group" aria-label="Ver modelos de">
+      <button type="button" data-prov="openai" aria-pressed="true">OpenAI</button>
+      <button type="button" data-prov="anthropic" aria-pressed="false">Anthropic Claude</button>
+      <button type="button" data-prov="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <div class="escalera" data-prov="openai">
+      <div class="peldanos">
+        <div class="peldano"><h4>GPT-6 Luna</h4><p>Tareas acotadas y de gran volumen</p><span class="precio">0,10 / 0,50</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>GPT-6.1 Terra</h4><p>Uso del ordenador, razonamiento visual y trabajo de oficina</p><span class="precio">1 / 5</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>GPT-6.1 Sol</h4><p>Equilibrio entre capacidad y coste para programación y trabajo profesional</p><span class="precio">2 / 10</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>GPT-6 Astra</h4><p>El razonamiento y la programación más exigentes</p><span class="precio">10 / 50</span><small>USD por millón de tokens, entrada / salida</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base de OpenAI, finales de 2026 (fuente: LISDATA).</p>
+    </div>
+    <div class="escalera" data-prov="anthropic" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Claude Haiku 5.5</h4><p>Rápido y económico, para tareas acotadas y de mucho volumen</p><span class="precio">0,10 / 0,50</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Con más de 100.000 tokens de entrada por petición sube a 0,50 / 2,50.</span></div>
+        <div class="peldano"><h4>Claude Sonnet 5.5</h4><p>Equilibrio entre capacidad y coste para el trabajo diario</p><span class="precio">2 / 10</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>Claude Opus 5.5</h4><p>Razonamiento complejo, programación y tareas largas</p><span class="precio">4 / 20</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>Claude Fable 5.1</h4><p>El más capaz disponible al público, para lo más exigente</p><span class="precio">10 / 50</span><small>USD por millón de tokens, entrada / salida</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base publicadas por Anthropic, consultadas el 18 de noviembre de 2026.</p>
+    </div>
+    <div class="escalera" data-prov="gemini" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Gemini 3.1 Flash-Lite</h4><p>El más económico, para tareas sencillas y de mucho volumen</p><span class="precio">0,25 / 1,50</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Con capa gratuita.</span></div>
+        <div class="peldano"><h4>Gemini 3.8 Flash</h4><p>Rápido y equilibrado para el trabajo diario</p><span class="precio">0,75 / 3,75</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Con capa gratuita. Precio de lanzamiento hasta el 31 de diciembre; después, 1,50 / 7,50.</span></div>
+        <div class="peldano"><h4>Gemini 3.1 Pro</h4><p>Razonamiento complejo y documentos largos</p><span class="precio">2 / 12</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Sin capa gratuita.</span></div>
+        <div class="peldano"><h4>Gemini 4 Argon</h4><p>El modelo más capaz de Google</p><span class="precio">4 / 20</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Sin capa gratuita. Desde el 1 de diciembre; hasta entonces, 2 / 10.</span></div>
+      </div>
+      <p class="escalera-pie">Tarifas de pago de la API de Gemini (hasta 200.000 tokens de entrada), consultadas el 18 de noviembre de 2026.</p>
+    </div>
+  </div>
+
+  <div class="clave-tres">
+    <div class="clave-bloque"><h3>¿Cuánto cuesta?</h3><p>Se paga por uso. Con un modelo económico, cada tarea suele costar céntimos; los trabajos largos, como un documento extenso o un banco de preguntas grande, rondan el euro.</p></div>
+    <div class="clave-bloque"><h3>¿Es seguro?</h3><p>La clave se guarda solo en tu navegador, nunca en un servidor de estas apps. Si usas un ordenador compartido, bórrala al terminar.</p></div>
+    <div class="clave-bloque"><h3>Si se te escapa</h3><p>No la pegues en chats ni redes. Si crees que alguien la ha visto, revócala en la web del proveedor y crea otra: la antigua deja de funcionar al momento.</p></div>
+  </div>
+</section>
+
+<section class="clave" id="clave-en" data-lang="en" hidden>
+  <h2>Your AI key, explained from scratch</h2>
+  <p class="lead">The apps that use artificial intelligence ask for an AI key the first time. Getting one takes ten minutes and, with a spending limit, you will never pay more than you decide. Every app in this campus also works without a key: the key only switches on the AI tutor.</p>
+
+  <div class="clave-dos">
+    <div class="clave-bloque">
+      <h3>What is an API key?</h3>
+      <p>It is a long password that an AI company (OpenAI, Google or Anthropic) gives you so that an application can ask its model to do work on your behalf. Think of it as a prepaid card: the app uses it to order the work and the provider charges you only for what you use, usually cents.</p>
+      <p>It is not the same as a ChatGPT or Claude subscription. Those monthly plans are for chatting on their website and do not include API usage: the key is created and paid for separately, on each company's developer platform.</p>
+    </div>
+    <div class="clave-bloque">
+      <h3>How the apps work</h3>
+      <ul>
+        <li>Everything happens in your browser: nothing to install and no account to create.</li>
+        <li>The app sends your request straight to your AI provider with your key and shows you the result. No intermediate server is involved.</li>
+        <li>The key is stored in your browser and is only sent to your provider when the app asks it to do work.</li>
+        <li>Many apps accept OpenAI, Google Gemini or Anthropic Claude; some only OpenAI. Each app's description says which.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clave-bloque guia">
+    <h3>How to get your key</h3>
+    <div class="tabs" role="tablist" aria-label="AI provider">
+      <button role="tab" aria-selected="true" data-tab="openai">OpenAI <small>works in every app</small></button>
+      <button role="tab" aria-selected="false" data-tab="gemini" tabindex="-1">Google Gemini</button>
+      <button role="tab" aria-selected="false" data-tab="anthropic" tabindex="-1">Anthropic Claude</button>
+    </div>
+    <div role="tabpanel" data-panel="openai">
+      <ol>
+        <li><div>Go to <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> and create an account. It is the developer platform, separate from ChatGPT, although you can use the same email.</div></li>
+        <li><div>Under <b>Billing</b>, add a payment method and buy a small credit, for example $5. It is prepaid balance: when it runs out, it stops working without charging you more.</div></li>
+        <li><div>Under <b>Limits</b>, set a low monthly spending limit. That caps the most you can spend.</div></li>
+        <li><div>Under <b>API keys</b>, click <b>Create new secret key</b>. It starts with <code>sk-</code>. Copy it right away: it is not shown again.</div></li>
+        <li><div>Paste it into the app when asked.</div></li>
+      </ol>
+      <a class="ir" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Open the OpenAI keys page</a>
+    </div>
+    <div role="tabpanel" data-panel="gemini" hidden>
+      <ol>
+        <li><div>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> with your Google account.</div></li>
+        <li><div>Accept the terms and click <b>Create API key</b>. Google offers a free tier with usage limits, enough to try things out.</div></li>
+        <li><div>Copy the key (it starts with <code>AIza</code>).</div></li>
+        <li><div>If you use it a lot, the free tier falls short: enable billing in Google Cloud and set a budget with an alert.</div></li>
+        <li><div>Paste it into the app, choosing Google Gemini as the provider.</div></li>
+      </ol>
+      <a class="ir" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Open Google AI Studio</a>
+    </div>
+    <div role="tabpanel" data-panel="anthropic" hidden>
+      <ol>
+        <li><div>Go to <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> and create an account. It is separate from a Claude subscription.</div></li>
+        <li><div>Under <b>Billing</b>, buy a small prepaid credit.</div></li>
+        <li><div>Under <b>Limits</b>, set a monthly spending limit.</div></li>
+        <li><div>Under <b>API keys</b>, click <b>Create key</b> and copy it (it starts with <code>sk-ant-</code>).</div></li>
+        <li><div>Paste it into the app, choosing Anthropic Claude as the provider.</div></li>
+      </ol>
+      <a class="ir" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Open the Anthropic console</a>
+    </div>
+  </div>
+
+  <div class="clave-bloque">
+    <h3>Which model should I choose?</h3>
+    <p>With the same key you can use several models, from least to most capable. You pay per <b>token</b> (a token is roughly three quarters of a word): <b>input</b> tokens are what the app sends to the model and <b>output</b> tokens are what the model writes. Between the cheapest and the most expensive model from the same provider the price can be a hundred times higher, so start with the budget one and move up only if the result doesn't convince you.</p>
+    <div class="tabs" role="group" aria-label="Show models from">
+      <button type="button" data-prov="openai" aria-pressed="true">OpenAI</button>
+      <button type="button" data-prov="anthropic" aria-pressed="false">Anthropic Claude</button>
+      <button type="button" data-prov="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <div class="escalera" data-prov="openai">
+      <div class="peldanos">
+        <div class="peldano"><h4>GPT-6 Luna</h4><p>Narrow, high-volume tasks</p><span class="precio">0.10 / 0.50</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>GPT-6.1 Terra</h4><p>Computer use, visual reasoning and office work</p><span class="precio">1 / 5</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>GPT-6.1 Sol</h4><p>Balance of capability and cost for coding and professional work</p><span class="precio">2 / 10</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>GPT-6 Astra</h4><p>The most demanding reasoning and coding</p><span class="precio">10 / 50</span><small>USD per million tokens, input / output</small></div>
+      </div>
+      <p class="escalera-pie">OpenAI base rates, late 2026 (source: LISDATA).</p>
+    </div>
+    <div class="escalera" data-prov="anthropic" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Claude Haiku 5.5</h4><p>Fast and affordable, for narrow, high-volume tasks</p><span class="precio">0.10 / 0.50</span><small>USD per million tokens, input / output</small><span class="ojo">Above 100,000 input tokens per request it rises to 0.50 / 2.50.</span></div>
+        <div class="peldano"><h4>Claude Sonnet 5.5</h4><p>Balance of capability and cost for everyday work</p><span class="precio">2 / 10</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>Claude Opus 5.5</h4><p>Complex reasoning, coding and long tasks</p><span class="precio">4 / 20</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>Claude Fable 5.1</h4><p>The most capable publicly available model, for the most demanding work</p><span class="precio">10 / 50</span><small>USD per million tokens, input / output</small></div>
+      </div>
+      <p class="escalera-pie">Base rates published by Anthropic, checked on 18 November 2026.</p>
+    </div>
+    <div class="escalera" data-prov="gemini" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Gemini 3.1 Flash-Lite</h4><p>The cheapest, for simple, high-volume tasks</p><span class="precio">0.25 / 1.50</span><small>USD per million tokens, input / output</small><span class="ojo">Free tier available.</span></div>
+        <div class="peldano"><h4>Gemini 3.8 Flash</h4><p>Fast and balanced for everyday work</p><span class="precio">0.75 / 3.75</span><small>USD per million tokens, input / output</small><span class="ojo">Free tier available. Launch price until 31 December; then 1.50 / 7.50.</span></div>
+        <div class="peldano"><h4>Gemini 3.1 Pro</h4><p>Complex reasoning and long documents</p><span class="precio">2 / 12</span><small>USD per million tokens, input / output</small><span class="ojo">No free tier.</span></div>
+        <div class="peldano"><h4>Gemini 4 Argon</h4><p>Google's most capable model</p><span class="precio">4 / 20</span><small>USD per million tokens, input / output</small><span class="ojo">No free tier. From 1 December; until then, 2 / 10.</span></div>
+      </div>
+      <p class="escalera-pie">Paid Gemini API rates (up to 200,000 input tokens), checked on 18 November 2026.</p>
+    </div>
+  </div>
+
+  <div class="clave-tres">
+    <div class="clave-bloque"><h3>How much does it cost?</h3><p>You pay per use. With a budget model, each task usually costs cents; long jobs, such as a lengthy document or a large question bank, come to around one euro.</p></div>
+    <div class="clave-bloque"><h3>Is it safe?</h3><p>The key is stored only in your browser, never on a server of these apps. If you use a shared computer, delete it when you finish.</p></div>
+    <div class="clave-bloque"><h3>If it leaks</h3><p>Don't paste it in chats or on social media. If you think someone has seen it, revoke it on the provider's website and create a new one: the old one stops working immediately.</p></div>
+  </div>
+</section>
+<section class="clave" id="clave-pt" data-lang="pt" hidden>
+  <h2>A chave de IA, explicada do zero</h2>
+  <p class="lead">Os apps que usam inteligência artificial pedem uma chave de IA na primeira vez. Você a consegue em dez minutos e, com um limite de gastos, nunca pagará mais do que decidir. Todos os apps deste campus funcionam também sem chave: a chave só ativa o tutor de IA.</p>
+
+  <div class="clave-dos">
+    <div class="clave-bloque">
+      <h3>O que é uma chave de API?</h3>
+      <p>É uma senha longa que uma empresa de inteligência artificial (OpenAI, Google ou Anthropic) fornece para que um aplicativo possa pedir trabalho ao modelo dela em seu nome. Pense nela como um cartão pré-pago: o app a usa para encomendar o trabalho e o fornecedor cobra apenas o que você gastar, normalmente centavos.</p>
+      <p>Não é o mesmo que uma assinatura do ChatGPT ou do Claude. Essas mensalidades servem para conversar no site deles e não incluem o uso por API: a chave é criada e paga à parte, na plataforma para desenvolvedores de cada empresa.</p>
+    </div>
+    <div class="clave-bloque">
+      <h3>Como os apps funcionam</h3>
+      <ul>
+        <li>Tudo acontece no seu navegador: não é preciso instalar nada nem criar uma conta.</li>
+        <li>O app envia o seu pedido diretamente ao seu fornecedor de IA com a sua chave e mostra o resultado. Não passa por nenhum servidor intermediário.</li>
+        <li>A chave fica guardada no seu navegador e só é enviada ao seu fornecedor quando o app pede trabalho a ele.</li>
+        <li>Muitos apps aceitam OpenAI, Google Gemini ou Anthropic Claude; alguns, apenas OpenAI. A descrição de cada app indica isso.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clave-bloque guia">
+    <h3>Como obter a sua chave</h3>
+    <div class="tabs" role="tablist" aria-label="Fornecedor de IA">
+      <button role="tab" aria-selected="true" data-tab="openai">OpenAI <small>funciona em todos os apps</small></button>
+      <button role="tab" aria-selected="false" data-tab="gemini" tabindex="-1">Google Gemini</button>
+      <button role="tab" aria-selected="false" data-tab="anthropic" tabindex="-1">Anthropic Claude</button>
+    </div>
+    <div role="tabpanel" data-panel="openai">
+      <ol>
+        <li><div>Acesse <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> e crie uma conta. É a plataforma para desenvolvedores, diferente do ChatGPT, embora você possa usar o mesmo e-mail.</div></li>
+        <li><div>Em <b>Billing</b>, adicione um meio de pagamento e compre um crédito pequeno, por exemplo 5 USD. É saldo pré-pago: quando acaba, deixa de funcionar sem cobrar mais.</div></li>
+        <li><div>Em <b>Limits</b>, defina um limite de gastos mensal baixo. Assim você controla o máximo que pode gastar.</div></li>
+        <li><div>Em <b>API keys</b>, clique em <b>Create new secret key</b>. Ela começa com <code>sk-</code>. Copie-a nesse momento: ela não é mostrada de novo.</div></li>
+        <li><div>Cole-a no app quando ele pedir.</div></li>
+      </ol>
+      <a class="ir" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Abrir a página de chaves da OpenAI</a>
+    </div>
+    <div role="tabpanel" data-panel="gemini" hidden>
+      <ol>
+        <li><div>Acesse <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> com a sua conta do Google.</div></li>
+        <li><div>Aceite os termos e clique em <b>Create API key</b>. O Google oferece um nível gratuito com limites de uso, suficiente para testar.</div></li>
+        <li><div>Copie a chave (começa com <code>AIza</code>).</div></li>
+        <li><div>Se você usar muito, o nível gratuito fica curto: ative o faturamento no Google Cloud e defina um orçamento com alerta.</div></li>
+        <li><div>Cole-a no app, escolhendo Google Gemini como fornecedor.</div></li>
+      </ol>
+      <a class="ir" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Abrir o Google AI Studio</a>
+    </div>
+    <div role="tabpanel" data-panel="anthropic" hidden>
+      <ol>
+        <li><div>Acesse <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> e crie uma conta. É diferente da assinatura do Claude.</div></li>
+        <li><div>Em <b>Billing</b>, compre um crédito pré-pago pequeno.</div></li>
+        <li><div>Em <b>Limits</b>, defina um limite de gastos mensal.</div></li>
+        <li><div>Em <b>API keys</b>, clique em <b>Create key</b> e copie-a (começa com <code>sk-ant-</code>).</div></li>
+        <li><div>Cole-a no app, escolhendo Anthropic Claude como fornecedor.</div></li>
+      </ol>
+      <a class="ir" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Abrir o console da Anthropic</a>
+    </div>
+  </div>
+
+  <div class="clave-bloque">
+    <h3>Qual modelo escolher?</h3>
+    <p>Com a mesma chave você pode usar vários modelos, do menos ao mais capaz. Paga-se por <b>tokens</b> (um token equivale a cerca de três quartos de palavra): os de <b>entrada</b> são o que o app envia ao modelo e os de <b>saída</b>, o que o modelo escreve. Entre o mais barato e o mais caro de um mesmo fornecedor o preço pode ser multiplicado por cem; por isso, comece pelo econômico e suba apenas se o resultado não convencer você.</p>
+    <div class="tabs" role="group" aria-label="Ver modelos de">
+      <button type="button" data-prov="openai" aria-pressed="true">OpenAI</button>
+      <button type="button" data-prov="anthropic" aria-pressed="false">Anthropic Claude</button>
+      <button type="button" data-prov="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <div class="escalera" data-prov="openai">
+      <div class="peldanos">
+        <div class="peldano"><h4>GPT-6 Luna</h4><p>Tarefas delimitadas e de grande volume</p><span class="precio">0,10 / 0,50</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>GPT-6.1 Terra</h4><p>Uso do computador, raciocínio visual e trabalho de escritório</p><span class="precio">1 / 5</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>GPT-6.1 Sol</h4><p>Equilíbrio entre capacidade e custo para programação e trabalho profissional</p><span class="precio">2 / 10</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>GPT-6 Astra</h4><p>O raciocínio e a programação mais exigentes</p><span class="precio">10 / 50</span><small>USD por milhão de tokens, entrada / saída</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base da OpenAI, final de 2026 (fonte: LISDATA).</p>
+    </div>
+    <div class="escalera" data-prov="anthropic" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Claude Haiku 5.5</h4><p>Rápido e econômico, para tarefas delimitadas e de muito volume</p><span class="precio">0,10 / 0,50</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Com mais de 100.000 tokens de entrada por pedido, sobe para 0,50 / 2,50.</span></div>
+        <div class="peldano"><h4>Claude Sonnet 5.5</h4><p>Equilíbrio entre capacidade e custo para o trabalho diário</p><span class="precio">2 / 10</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>Claude Opus 5.5</h4><p>Raciocínio complexo, programação e tarefas longas</p><span class="precio">4 / 20</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>Claude Fable 5.1</h4><p>O mais capaz disponível ao público, para o mais exigente</p><span class="precio">10 / 50</span><small>USD por milhão de tokens, entrada / saída</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base publicadas pela Anthropic, consultadas em 18 de novembro de 2026.</p>
+    </div>
+    <div class="escalera" data-prov="gemini" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Gemini 3.1 Flash-Lite</h4><p>O mais econômico, para tarefas simples e de muito volume</p><span class="precio">0,25 / 1,50</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Com nível gratuito.</span></div>
+        <div class="peldano"><h4>Gemini 3.8 Flash</h4><p>Rápido e equilibrado para o trabalho diário</p><span class="precio">0,75 / 3,75</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Com nível gratuito. Preço de lançamento até 31 de dezembro; depois, 1,50 / 7,50.</span></div>
+        <div class="peldano"><h4>Gemini 3.1 Pro</h4><p>Raciocínio complexo e documentos longos</p><span class="precio">2 / 12</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Sem nível gratuito.</span></div>
+        <div class="peldano"><h4>Gemini 4 Argon</h4><p>O modelo mais capaz do Google</p><span class="precio">4 / 20</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Sem nível gratuito. A partir de 1º de dezembro; até lá, 2 / 10.</span></div>
+      </div>
+      <p class="escalera-pie">Tarifas pagas da API do Gemini (até 200.000 tokens de entrada), consultadas em 18 de novembro de 2026.</p>
+    </div>
+  </div>
+
+  <div class="clave-tres">
+    <div class="clave-bloque"><h3>Quanto custa?</h3><p>Paga-se pelo uso. Com um modelo econômico, cada tarefa costuma custar centavos; os trabalhos longos, como um documento extenso ou um banco de questões grande, ficam em torno de um euro.</p></div>
+    <div class="clave-bloque"><h3>É seguro?</h3><p>A chave fica guardada apenas no seu navegador, nunca em um servidor destes apps. Se você usa um computador compartilhado, apague-a ao terminar.</p></div>
+    <div class="clave-bloque"><h3>Se ela vazar</h3><p>Não a cole em chats nem em redes sociais. Se achar que alguém a viu, revogue-a no site do fornecedor e crie outra: a antiga deixa de funcionar na hora.</p></div>
+  </div>
+</section>
+
+
+<footer class="wrap">
+  <p><span data-t="footDev">Desarrollado por</span> <a href="https://github.com/fborrasumh" target="_blank" rel="noopener">@fborrasumh</a> · Universidad Miguel Hernández de Elche · <span data-t="footAct">Registro actualizado el</span> 2026-12-21</p>
+  <p class="aviso" data-t="footKey">Tu clave de IA se guarda en tu navegador y solo se envía al proveedor de IA que elijas.</p>
+  <p class="aviso" data-t="pie">CampusIA es una iniciativa de innovación docente. No es una web oficial de ninguna universidad. Cada aplicación es responsabilidad de sus autores y se distribuye con licencia MIT. Son herramientas de apoyo: no sustituyen a la clase ni al criterio del profesorado.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ══ Catálogo generado por herramientas/build_portal.py desde datos/. No editar a mano. ══ */
+const APPS = [
+ {
+  "id": "fisicoquimia",
+  "nombre": "FisicoquimIA",
+  "url": "https://fborrasumh.github.io/fisicoquimia/",
+  "repo": "https://github.com/fborrasumh/fisicoquimia",
+  "doi": "10.5281/zenodo.23884076",
+  "uni": "UMH",
+  "tit": "Grado en Ciencia y Tecnología de los Alimentos",
+  "asig": "Propiedades Físico-Químicas de Alimentos",
+  "codigo": "1536",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje adaptativo de Propiedades fisicoquímicas de alimentos (1536)",
+   "en": "Adaptive learning system for Physicochemical Properties of Foods (1536)",
+   "pt": "Sistema de aprendizagem adaptativa de Propriedades físico-químicas de alimentos (1536)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Juana Fernández López",
+    "cita": "Fernández López, J.",
+    "orcid": "0000-0002-4771-8437"
+   },
+   {
+    "n": "Luis Noguera Artiaga",
+    "cita": "Noguera Artiaga, L.",
+    "orcid": "0000-0001-9269-1125"
+   }
+  ]
+ },
+ {
+  "id": "funcionalia",
+  "nombre": "FuncionalIA",
+  "url": "https://fborrasumh.github.io/funcionalia/",
+  "repo": "https://github.com/fborrasumh/funcionalia",
+  "doi": "10.5281/zenodo.23822320",
+  "uni": "UMH",
+  "tit": "Grado en Ciencia y Tecnología de los Alimentos",
+  "asig": "Alimentos Funcionales",
+  "codigo": "1548",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje adaptativo de Alimentos Funcionales (UMH 1548)",
+   "en": "Adaptive learning system for Functional Foods (UMH 1548)",
+   "pt": "Sistema de aprendizagem adaptativa de Alimentos Funcionais (UMH 1548)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María José Frutos Fernández",
+    "cita": "Frutos Fernández, M. J.",
+    "orcid": "0000-0003-0620-5050"
+   }
+  ]
+ },
+ {
+  "id": "frutalia",
+  "nombre": "FrutalIA",
+  "url": "https://fborrasumh.github.io/frutalia/",
+  "repo": "https://github.com/fborrasumh/frutalia",
+  "doi": "10.5281/zenodo.23161695",
+  "uni": "UMH",
+  "tit": "Grado en Ingeniería Agroalimentaria y Agroambiental",
+  "asig": "Fruticultura",
+  "codigo": "2306",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Portainjerto y plantación frutal",
+   "en": "Fruit rootstock and orchard planning",
+   "pt": "Porta-enxerto e plantio de frutíferas"
+  },
+  "autores": [
+   {
+    "n": "Francisca Hernández García",
+    "cita": "Hernández García, F.",
+    "orcid": "0000-0003-3739-8748"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "calidadia",
+  "nombre": "CalidadIA",
+  "url": "https://fborrasumh.github.io/calidadia/",
+  "repo": "https://github.com/fborrasumh/calidadia",
+  "doi": "10.5281/zenodo.23843518",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Ingeniería Agronómica",
+  "asig": "Gestión de la Calidad y la Seguridad Agroalimentaria",
+  "codigo": "3490",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Práctica adaptativa, simulacro, casos calculados y laboratorio APPCC de Gestión de la Calidad y la Seguridad Agroalimentaria (UMH 3490)",
+   "en": "Adaptive practice, mock exam, computed cases and HACCP lab for Food Quality and Safety Management (UMH 3490)",
+   "pt": "Prática adaptativa, simulado, casos calculados e laboratório APPCC de Gestão da Qualidade e da Segurança Agroalimentar (UMH 3490)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María José Frutos Fernández",
+    "cita": "Frutos Fernández, M. J.",
+    "orcid": "0000-0003-0620-5050"
+   }
+  ]
+ },
+ {
+  "id": "mejoria",
+  "nombre": "MejorIA",
+  "url": "https://fborrasumh.github.io/mejoria/",
+  "repo": "https://github.com/fborrasumh/mejoria",
+  "doi": "10.5281/zenodo.25336331",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Ingeniería Agronómica",
+  "asig": "Biotecnología y Mejora Vegetal",
+  "codigo": "3486",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Biotecnología y Mejora Vegetal (3486)",
+   "en": "Plant Biotechnology and Breeding (3486)",
+   "pt": "Biotecnología y Mejora Vegetal (3486)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Santiago García Martínez",
+    "cita": "García Martínez, S.",
+    "orcid": "0000-0002-8586-4064"
+   },
+   {
+    "n": "Aranzazu Alonso Sanchis",
+    "cita": "Alonso Sanchis, A.",
+    "orcid": "0000-0002-2292-9385"
+   }
+  ]
+ },
+ {
+  "id": "vinia",
+  "nombre": "VinIA",
+  "url": "https://fborrasumh.github.io/vinia/",
+  "repo": "https://github.com/fborrasumh/vinia",
+  "doi": "10.5281/zenodo.25466102",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Viticultura y Enología",
+  "asig": "Vinos del Mundo",
+  "codigo": "3194",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Vinos del Mundo (3194)",
+   "en": "Wines of the World (3194)",
+   "pt": "Vinhos do Mundo (3194)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "David Bernardo López Lluch",
+    "cita": "López Lluch, D. B.",
+    "orcid": "0000-0001-7901-7208"
+   },
+   {
+    "n": "Irene Arias Navarro",
+    "cita": "Arias Navarro, I.",
+    "orcid": "0000-0002-0537-9713"
+   },
+   {
+    "n": "María Ascensión Molina Huertas",
+    "cita": "Molina Huertas, M. A.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "agroindustria",
+  "nombre": "AgroindustrIA",
+  "url": "https://fborrasumh.github.io/agroindustria/",
+  "repo": "https://github.com/fborrasumh/agroindustria",
+  "doi": "10.5281/zenodo.23823263",
+  "uni": "UMH",
+  "tit": "Máster en Gestión y Diseño de Proyectos e Instalaciones",
+  "asig": "Proyectos de Industrias Agroalimentarias",
+  "codigo": "2778",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Práctica adaptativa, simulacro, problemas de proyecto y laboratorio APPCC de Proyectos de Industrias Agroalimentarias (UMH 2778)",
+   "en": "Adaptive practice, mock exam, design problems and HACCP lab for Food Industry Projects (UMH 2778)",
+   "pt": "Prática adaptativa, simulado, problemas de projeto e laboratório APPCC de Projetos de Indústrias Agroalimentares (UMH 2778)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Joaquín Julián Pastor Pérez",
+    "cita": "Pastor Pérez, J. J.",
+    "orcid": "0000-0002-3065-2494"
+   },
+   {
+    "n": "María José Frutos Fernández",
+    "cita": "Frutos Fernández, M. J.",
+    "orcid": "0000-0003-0620-5050"
+   }
+  ]
+ },
+ {
+  "id": "enlacia",
+  "nombre": "EnlacIA",
+  "url": "https://fborrasumh.github.io/enlacia/",
+  "repo": "https://github.com/fborrasumh/enlacia",
+  "doi": "10.5281/zenodo.25466104",
+  "uni": "UMH",
+  "tit": "Grado en Estadística Empresarial",
+  "asig": "Modelos Lineales Generalizados",
+  "codigo": "8370",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Examen oral de proyectos GLM",
+   "en": "Oral exam on GLM projects",
+   "pt": "Exame oral de projetos GLM"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Asunción Martínez Mayoral",
+    "cita": "Martínez Mayoral, M. A.",
+    "orcid": "0000-0001-6944-7335"
+   }
+  ]
+ },
+ {
+  "id": "ingenia",
+  "nombre": "IngenIA",
+  "url": "https://fborrasumh.github.io/ingenia/",
+  "repo": "https://github.com/fborrasumh/ingenia",
+  "doi": "10.5281/zenodo.23651306",
+  "uni": "UMH",
+  "tit": "Grado en Biotecnología",
+  "asig": "Ingeniería Genética",
+  "codigo": "1401",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Ingeniería genética práctica: restrictasas, PCR, clonación, hibridación, secuenciación y expresión génica",
+   "en": "Hands-on genetic engineering: restriction enzymes, PCR, cloning, hybridisation, sequencing and gene expression",
+   "pt": "Engenharia genética prática: enzimas de restrição, PCR, clonagem, hibridização, sequenciamento e expressão gênica"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Luis Micol Molina",
+    "cita": "Micol Molina, J. L.",
+    "orcid": "0000-0002-0396-1750"
+   }
+  ]
+ },
+ {
+  "id": "proteia",
+  "nombre": "ProteIA",
+  "url": "https://fborrasumh.github.io/proteia/",
+  "repo": "https://github.com/fborrasumh/proteia",
+  "doi": "10.5281/zenodo.23602305",
+  "uni": "UMH",
+  "tit": "Grado en Biotecnología",
+  "asig": "Estructura y Función de las Proteínas",
+  "codigo": "1409",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Aprendizaje activo de estructura y función de las proteínas",
+   "en": "Active learning of protein structure and function",
+   "pt": "Aprendizagem ativa de estrutura e função das proteínas"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Dolores Herranz López",
+    "cita": "Herranz López, M. D.",
+    "orcid": "0000-0002-1819-7978"
+   }
+  ]
+ },
+ {
+  "id": "proteomia",
+  "nombre": "ProteomIA",
+  "url": "https://fborrasumh.github.io/proteomia/",
+  "repo": "https://github.com/fborrasumh/proteomia",
+  "doi": "10.5281/zenodo.23646272",
+  "uni": "UMH",
+  "tit": "Grado en Biotecnología",
+  "asig": "Proteómica",
+  "codigo": "1410",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Proteómica práctica: gel 2D, espectrometría de masas, identificación, PTM, interactoma, metabolómica y biomarcadores",
+   "en": "Hands-on proteomics: 2D gels, mass spectrometry, identification, PTMs, interactome, metabolomics and biomarkers",
+   "pt": "Proteômica prática: gel 2D, espectrometria de massas, identificação, PTM, interactoma, metabolômica e biomarcadores"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Vicente Micol Molina",
+    "cita": "Micol Molina, V.",
+    "orcid": "0000-0001-8089-0696"
+   }
+  ]
+ },
+ {
+  "id": "virologia",
+  "nombre": "VirologIA",
+  "url": "https://fborrasumh.github.io/virologia/",
+  "repo": "https://github.com/fborrasumh/virologia",
+  "doi": "10.5281/zenodo.23361886",
+  "uni": "UMH",
+  "tit": "Grado en Biotecnología",
+  "asig": "Virología",
+  "codigo": "1394",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Aprendizaje activo de Virología",
+   "en": "Active learning of Virology",
+   "pt": "Aprendizagem ativa de Virologia"
+  },
+  "autores": [
+   {
+    "n": "Luis Pérez García-Estañ",
+    "cita": "Pérez García-Estañ, L.",
+    "orcid": "0000-0003-4078-8763"
+   },
+   {
+    "n": "María del Mar Ortega-Villaizán",
+    "cita": "Mar Ortega-Villaizán, M. d.",
+    "orcid": "0000-0003-2065-0601"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "externalia",
+  "nombre": "ExternalIA",
+  "url": "https://fborrasumh.github.io/externalia/",
+  "repo": "https://github.com/fborrasumh/externalia",
+  "doi": "10.5281/zenodo.25371123",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias Ambientales",
+  "asig": "Economía y Política Ambiental",
+  "codigo": "1578",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio de Economía y Política Ambiental (UMH 1578)",
+   "en": "Environmental Economics and Policy lab (UMH 1578)",
+   "pt": "Laboratório de Economia e Política Ambiental (UMH 1578)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Francisco José del Campo Gomis",
+    "cita": "Campo Gomis, F. J. d.",
+    "orcid": "0000-0003-2302-5473"
+   }
+  ]
+ },
+ {
+  "id": "herbaria",
+  "nombre": "HerbarIA",
+  "url": "https://fborrasumh.github.io/herbaria/",
+  "repo": "https://github.com/fborrasumh/herbaria",
+  "doi": "10.5281/zenodo.23116647",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias Ambientales",
+  "asig": "Botánica",
+  "codigo": "1088",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Identifica plantas con la clave dicotómica razonando cada decisión, con un tutor que pregunta y no responde",
+   "en": "Identify plants with a dichotomous key by reasoning every decision, with a tutor that asks rather than answers",
+   "pt": "Identifique plantas com a chave dicotômica justificando cada decisão, com um tutor que pergunta e não responde"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Joaquín Moreno Compañ",
+    "cita": "Moreno Compañ, J.",
+    "orcid": "0000-0002-5483-3417"
+   }
+  ]
+ },
+ {
+  "id": "phytodiagnostix",
+  "nombre": "PhytoDiagnostix",
+  "url": "https://fborrasumh.github.io/phytodiagnostix/",
+  "repo": "https://github.com/fborrasumh/phytodiagnostix",
+  "doi": "10.5281/zenodo.23142093",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias Ambientales",
+  "asig": "Diagnóstico vegetal",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Reconoce tejidos vegetales y deficiencias foliares con fotos de licencia libre",
+   "en": "Recognise plant tissues and leaf deficiencies with freely licensed photos",
+   "pt": "Reconheça tecidos vegetais e deficiências foliares com fotos de licença livre"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Emma García Pastor",
+    "cita": "García Pastor, M. E.",
+    "orcid": "0000-0002-4959-9419"
+   }
+  ]
+ },
+ {
+  "id": "simuplanta",
+  "nombre": "SimuPlanta AI",
+  "url": "https://fborrasumh.github.io/simuplanta/",
+  "repo": "https://github.com/fborrasumh/simuplanta",
+  "doi": "10.5281/zenodo.23138255",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias Ambientales",
+  "asig": "Fisiología Vegetal",
+  "codigo": "1143",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Simulador de respuestas fisiológicas en cultivos",
+   "en": "Crop physiological response simulator",
+   "pt": "Simulador de respostas fisiológicas em culturas agrícolas"
+  },
+  "autores": [
+   {
+    "n": "María Emma García Pastor",
+    "cita": "García Pastor, M. E.",
+    "orcid": "0000-0002-4959-9419"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "umh3615",
+  "nombre": "umh3615",
+  "url": "https://campusia-biotecnologia-bioingenieria.github.io/umh3615/",
+  "repo": "https://github.com/campusia-biotecnologia-bioingenieria/umh3615",
+  "doi": "10.5281/zenodo.25466108",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Biotecnología y Bioingeniería",
+  "asig": "Actividad investigadora y su financiación",
+  "codigo": "3615",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Ocho laboratorios con un proyecto ficticio (HidroPep), práctica de comunicación y editor de propuestas para Actividad investigadora y su financiación. Máster Universitario en Biotecnología y Bioingeniería de la UMH.",
+   "en": "Ocho laboratorios con un proyecto ficticio (HidroPep), práctica de comunicación y editor de propuestas para Actividad investigadora y su financiación. Máster Universitario en Biotecnología y Bioingeniería de la UMH.",
+   "pt": "Ocho laboratorios con un proyecto ficticio (HidroPep), práctica de comunicación y editor de propuestas para Actividad investigadora y su financiación. Máster Universitario en Biotecnología y Bioingeniería de la UMH."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Laura Marroquí Esclapez",
+    "cita": "Marroquí Esclapez, L.",
+    "orcid": "0000-0003-2931-9317"
+   },
+   {
+    "n": "Piedad Nieves de Aza Moya",
+    "cita": "Aza Moya, P. N. d.",
+    "orcid": "0000-0001-9316-4407"
+   },
+   {
+    "n": "Pablo Andrés Velásquez Castillo",
+    "cita": "Velásquez Castillo, P. A.",
+    "orcid": "0000-0002-5142-4992"
+   },
+   {
+    "n": "Isabel Devesa Giner",
+    "cita": "Devesa Giner, I.",
+    "orcid": "0000-0003-0922-453X"
+   },
+   {
+    "n": "Cristina Soto Sánchez",
+    "cita": "Soto Sánchez, C.",
+    "orcid": "0000-0003-4447-5967"
+   },
+   {
+    "n": "Antonio Ferrer-Montiel",
+    "cita": "Ferrer-Montiel, A.",
+    "orcid": "0000-0002-2973-6607"
+   },
+   {
+    "n": "Luis Pérez García-Estañ",
+    "cita": "Pérez García-Estañ, L.",
+    "orcid": "0000-0003-4078-8763"
+   },
+   {
+    "n": "Pedro Zapater Hernández",
+    "cita": "Zapater Hernández, P.",
+    "orcid": "0000-0001-7927-858X"
+   },
+   {
+    "n": "José Luis Micol Molina",
+    "cita": "Micol Molina, J. L.",
+    "orcid": "0000-0002-0396-1750"
+   },
+   {
+    "n": "Cristina Ripoll Orts",
+    "cita": "Ripoll Orts, C.",
+    "orcid": "0000-0003-0935-8722"
+   },
+   {
+    "n": "Ana Belén Ropero Lara",
+    "cita": "Ropero Lara, A. B.",
+    "orcid": "0000-0002-6503-7598"
+   },
+   {
+    "n": "Francisco Javier Gómez Pérez",
+    "cita": "Gómez Pérez, F. J.",
+    "orcid": ""
+   },
+   {
+    "n": "Enrique Roche Collado",
+    "cita": "Roche Collado, E.",
+    "orcid": ""
+   },
+   {
+    "n": "Sara Jover Gil",
+    "cita": "Jover Gil, S.",
+    "orcid": "0000-0002-0055-8843"
+   },
+   {
+    "n": "Gregorio Joaquín Fernández Ballester",
+    "cita": "Fernández Ballester, G. J.",
+    "orcid": "0000-0002-5412-8611"
+   },
+   {
+    "n": "María Rosa Ponce Molet",
+    "cita": "Ponce Molet, M. R.",
+    "orcid": "0000-0003-0770-4230"
+   },
+   {
+    "n": "Enrique Barrajón Catalán",
+    "cita": "Barrajón Catalán, E.",
+    "orcid": "0000-0001-8113-0795"
+   },
+   {
+    "n": "Ángela Sastre Santos",
+    "cita": "Sastre Santos, Á.",
+    "orcid": "0000-0002-8835-2486"
+   }
+  ]
+ },
+ {
+  "id": "optimizia",
+  "nombre": "OptimizIA",
+  "url": "https://fborrasumh.github.io/optimizia/",
+  "repo": "https://github.com/fborrasumh/optimizia",
+  "doi": "10.5281/zenodo.24045835",
+  "uni": "UMH",
+  "tit": "Máster en Estadística Computacional y Ciencia de Datos",
+  "asig": "Técnicas Avanzadas de Optimización",
+  "codigo": "8265",
+  "ambito": "asignatura",
+  "rama": "Ciencias",
+  "color": "#1D6A9C",
+  "galeria": "curada",
+  "desc": {
+   "es": "Optimización avanzada · práctica adaptativa, laboratorio y OR-Tools",
+   "en": "Advanced optimisation · adaptive practice, laboratory and OR-Tools",
+   "pt": "Otimização avançada · prática adaptativa, laboratório e OR-Tools"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Mercedes Landete Ruiz",
+    "cita": "Landete Ruiz, M.",
+    "orcid": "0000-0002-5201-0476"
+   },
+   {
+    "n": "Juan Francisco Monge Ivars",
+    "cita": "Monge Ivars, J. F.",
+    "orcid": "0000-0003-1224-1867"
+   }
+  ]
+ },
+ {
+  "id": "casoia",
+  "nombre": "CasoIA",
+  "url": "https://fborrasumh.github.io/casoia/",
+  "repo": "https://github.com/fborrasumh/casoia",
+  "doi": "10.5281/zenodo.23335768",
+  "uni": "UMH",
+  "tit": "Grado en Administración y Dirección de Empresas",
+  "asig": "Contabilidad de Sociedades",
+  "codigo": "2172",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Feedback formativo de supuestos prácticos de contabilidad",
+   "en": "Formative feedback on accounting case studies",
+   "pt": "Feedback formativo de exercícios práticos de contabilidade"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Mónica González Morales",
+    "cita": "González Morales, M.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "culturia",
+  "nombre": "CulturIA",
+  "url": "https://fborrasumh.github.io/culturia/",
+  "repo": "https://github.com/fborrasumh/culturia",
+  "doi": "10.5281/zenodo.23460349",
+  "uni": "UMH",
+  "tit": "Grado en Administración y Dirección de Empresas",
+  "asig": "Marketing Internacional",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Publicidad internacional adaptada a cada cultura con el modelo de Hofstede",
+   "en": "International advertising adapted to each culture with the Hofstede model",
+   "pt": "Publicidade internacional adaptada a cada cultura com o modelo de Hofstede"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Andreas Kanther",
+    "cita": "Kanther, A.",
+    "orcid": "0000-0001-7167-2179"
+   }
+  ]
+ },
+ {
+  "id": "internacional",
+  "nombre": "Internacional",
+  "url": "https://fborrasumh.github.io/internacional/",
+  "repo": "https://github.com/fborrasumh/internacional",
+  "doi": "10.5281/zenodo.24803399",
+  "uni": "UMH",
+  "tit": "Grado en Administración y Dirección de Empresas",
+  "asig": "Economía Internacional",
+  "codigo": "2169",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Economía Internacional (UMH 2169)",
+   "en": "Learning system for International Economics (UMH 2169)",
+   "pt": "Sistema de aprendizaje de Economía Internacional (UMH 2169)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María José López Sánchez",
+    "cita": "López Sánchez, M. J.",
+    "orcid": ""
+   },
+   {
+    "n": "Luis Francisco Brotons Muro",
+    "cita": "Brotons Muro, L. F.",
+    "orcid": ""
+   },
+   {
+    "n": "Javier Riera Andrés",
+    "cita": "Riera Andrés, J.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "internacionalia",
+  "nombre": "InternacionalIA",
+  "url": "https://fborrasumh.github.io/internacionalia/",
+  "repo": "https://github.com/fborrasumh/internacionalia",
+  "doi": "10.5281/zenodo.23158465",
+  "uni": "UMH",
+  "tit": "Grado en Administración y Dirección de Empresas",
+  "asig": "Dirección Internacional de la Empresa",
+  "codigo": "2189",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Diagnóstico exploratorio de internacionalización acelerada frente a secuencial, con simulación y casos docentes",
+   "en": "Exploratory diagnosis of accelerated vs. sequential internationalisation, with simulation and teaching cases",
+   "pt": "Diagnóstico exploratório de internacionalização acelerada versus sequencial, com simulação e casos didáticos"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Antonia Vaquero Sánchez",
+    "cita": "Vaquero Sánchez, M. A.",
+    "orcid": "0009-0000-1724-5301"
+   }
+  ]
+ },
+ {
+  "id": "audiencia",
+  "nombre": "AudiencIA",
+  "url": "https://fborrasumh.github.io/audiencia/",
+  "repo": "https://github.com/fborrasumh/audiencia",
+  "doi": "10.5281/zenodo.25394680",
+  "uni": "UMH",
+  "tit": "Grado en Comunicación Audiovisual",
+  "asig": "Introducción a la Estadística",
+  "codigo": "3571",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Prácticas de estadística de audiencias con datos propios (Comunicación Audiovisual, UMH 3571)",
+   "en": "Audience statistics practicals with your own data (Audiovisual Communication, UMH 3571)",
+   "pt": "Práticas de estatística de audiências com dados próprios (Comunicação Audiovisual, UMH 3571)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Juan Aparicio Baeza",
+    "cita": "Aparicio Baeza, J.",
+    "orcid": "0000-0002-0867-0004"
+   },
+   {
+    "n": "Francisco Javier Amorós Cortés",
+    "cita": "Amorós Cortés, F. J.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "administrativia",
+  "nombre": "AdministrativIA",
+  "url": "https://fborrasumh.github.io/administrativia/",
+  "repo": "https://github.com/fborrasumh/administrativia",
+  "doi": "10.5281/zenodo.23891817",
+  "uni": "UMH",
+  "tit": "Grado en Derecho",
+  "asig": "Derecho Administrativo I",
+  "codigo": "1189",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Derecho Administrativo I con la norma del BOE verificada",
+   "en": "Learning system for Spanish Administrative Law I with verified BOE legislation",
+   "pt": "Sistema de aprendizagem de Direito Administrativo I com a norma do BOE verificada"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Antonio Tardío Pato",
+    "cita": "Tardío Pato, J. A.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "curia",
+  "nombre": "CurIA",
+  "url": "https://fborrasumh.github.io/curia/",
+  "repo": "https://github.com/fborrasumh/curia",
+  "doi": "10.5281/zenodo.24111387",
+  "uni": "UMH",
+  "tit": "Grado en Derecho",
+  "asig": "Historia del Derecho",
+  "codigo": "1193",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Historia del Derecho con IA: consulta jurídica por voz, laboratorios y dossier de fuentes",
+   "en": "Legal History with AI: voice legal consultation, labs and source dossier",
+   "pt": "História do Direito com IA: consulta jurídica por voz, laboratórios e dossiê de fontes"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Antonio Pérez Juan",
+    "cita": "Pérez Juan, J. A.",
+    "orcid": "0000-0002-9973-683X"
+   },
+   {
+    "n": "Sara Moreno Tejada",
+    "cita": "Moreno Tejada, S.",
+    "orcid": "0000-0003-3154-7730"
+   }
+  ]
+ },
+ {
+  "id": "iushistoria",
+  "nombre": "IusHistorIA",
+  "url": "https://fborrasumh.github.io/iushistoria/",
+  "repo": "https://github.com/fborrasumh/iushistoria",
+  "doi": "10.5281/zenodo.23830365",
+  "uni": "UMH",
+  "tit": "Grado en Derecho",
+  "asig": "Historia del Derecho",
+  "codigo": "1193",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Historia del Derecho (1193)",
+   "en": "Learning system for Legal History (1193)",
+   "pt": "Sistema de aprendizagem de História do Direito (1193)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Antonio Pérez Juan",
+    "cita": "Pérez Juan, J. A.",
+    "orcid": "0000-0002-9973-683X"
+   },
+   {
+    "n": "Sara Moreno Tejada",
+    "cita": "Moreno Tejada, S.",
+    "orcid": "0000-0003-3154-7730"
+   }
+  ]
+ },
+ {
+  "id": "mercantia",
+  "nombre": "MercantIA",
+  "url": "https://fborrasumh.github.io/mercantia/",
+  "repo": "https://github.com/fborrasumh/mercantia",
+  "doi": "10.5281/zenodo.24801113",
+  "uni": "UMH",
+  "tit": "Grado en Derecho",
+  "asig": "Derecho del Mercado y Concursal",
+  "codigo": "1427",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Derecho del Mercado y Concursal (1427)",
+   "en": "Learning system for Market and Insolvency Law (1427)",
+   "pt": "Sistema de aprendizagem de Direito do Mercado e Falimentar (1427)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Carlos Espigares Huete",
+    "cita": "Espigares Huete, J. C.",
+    "orcid": ""
+   },
+   {
+    "n": "Carlos Pérez Pomares",
+    "cita": "Pérez Pomares, C.",
+    "orcid": ""
+   },
+   {
+    "n": "Mario Alberto Pomares Caballero",
+    "cita": "Pomares Caballero, M. A.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "tributia",
+  "nombre": "TributIA",
+  "url": "https://fborrasumh.github.io/tributia/",
+  "repo": "https://github.com/fborrasumh/tributia",
+  "doi": "10.5281/zenodo.25138813",
+  "uni": "UMH",
+  "tit": "Grado en Derecho",
+  "asig": "Asesoramiento y Práctica Tributaria",
+  "codigo": "1453",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Despacho fiscal simulado para Asesoramiento y Práctica Tributaria (1453)",
+   "en": "Simulated tax office for Tax Advisory Practice (1453)",
+   "pt": "Escritório fiscal simulado para Assessoria e Prática Tributária (1453)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Eva Aliaga Agulló",
+    "cita": "Aliaga Agulló, E.",
+    "orcid": "0000-0002-2968-2821"
+   },
+   {
+    "n": "María Soledad Micone",
+    "cita": "Soledad Micone, M.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "originalia",
+  "nombre": "OriginalIA",
+  "url": "https://fborrasumh.github.io/originalia/",
+  "repo": "https://github.com/fborrasumh/originalia",
+  "doi": "10.5281/zenodo.24699415",
+  "uni": "UMH",
+  "tit": "Grado en Gestión, Tecnología y Moda",
+  "asig": "Propiedad Intelectual",
+  "codigo": "8527",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Propiedad intelectual y moda: asignatura adaptativa impulsada por IA",
+   "en": "Intellectual property and fashion: an adaptive AI-powered course",
+   "pt": "Propriedade intelectual e moda: unidade curricular adaptativa impulsionada por IA"
+  },
+  "autores": [
+   {
+    "n": "Cristina López Sánchez",
+    "cita": "López Sánchez, C.",
+    "orcid": ""
+   },
+   {
+    "n": "María Cristina Pastor Valcárcel",
+    "cita": "Pastor Valcárcel, M. C.",
+    "orcid": ""
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "statperiodismo",
+  "nombre": "StatPeriodismo",
+  "url": "https://fborrasumh.github.io/statperiodismo/",
+  "repo": "https://github.com/fborrasumh/statperiodismo",
+  "doi": "10.5281/zenodo.24062699",
+  "uni": "UMH",
+  "tit": "Grado en Periodismo",
+  "asig": "Estadística",
+  "codigo": "1200",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Estadística con Python para periodistas (UMH 1200)",
+   "en": "Statistics with Python for journalists (UMH 1200)",
+   "pt": "Estatística com Python para jornalistas (UMH 1200)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Juan Francisco Monge Ivars",
+    "cita": "Monge Ivars, J. F.",
+    "orcid": ""
+   },
+   {
+    "n": "José Santiago García Cremades",
+    "cita": "García Cremades, J. S.",
+    "orcid": ""
+   },
+   {
+    "n": "Fernando Borrás",
+    "cita": "Borrás, F.",
+    "orcid": ""
+   },
+   {
+    "n": "Federico Botella",
+    "cita": "Botella, F.",
+    "orcid": ""
+   },
+   {
+    "n": "Inés Hernández",
+    "cita": "Hernández, I.",
+    "orcid": ""
+   },
+   {
+    "n": "M.ª Asunción Martínez Mayoral",
+    "cita": "Martínez Mayoral, M. A.",
+    "orcid": "0000-0001-6944-7335"
+   },
+   {
+    "n": "Josep Moltó",
+    "cita": "Moltó, J.",
+    "orcid": ""
+   },
+   {
+    "n": "Javier Morales",
+    "cita": "Morales, J.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "consultoria",
+  "nombre": "ConsultorIA",
+  "url": "https://fborrasumh.github.io/consultoria/",
+  "repo": "https://github.com/fborrasumh/consultoria",
+  "doi": "10.5281/zenodo.23100122",
+  "uni": "UMH",
+  "tit": "Grado en Periodismo · Comunicación Audiovisual",
+  "asig": "",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Feedback estratégico para prácticas de periodismo y comunicación, sin notas",
+   "en": "Strategic, grade-free feedback on journalism and audiovisual communication assignments",
+   "pt": "Feedback estratégico para atividades práticas de jornalismo e comunicação, sem notas"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Alberto García Avilés",
+    "cita": "García Avilés, J. A.",
+    "orcid": "0000-0001-7854-3476"
+   }
+  ]
+ },
+ {
+  "id": "ciberdelincuencia",
+  "nombre": "CiberdelincuencIA",
+  "url": "https://fborrasumh.github.io/ciberdelincuencia/",
+  "repo": "https://github.com/fborrasumh/ciberdelincuencia",
+  "doi": "10.5281/zenodo.23812669",
+  "uni": "UMH",
+  "tit": "Grado en Seguridad Pública y Privada",
+  "asig": "Cibercrimen y Ciberseguridad",
+  "codigo": "8059",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Práctica adaptativa, simulacro y caso práctico de Cibercrimen y Ciberseguridad (UMH 8059)",
+   "en": "Adaptive practice, mock exam and case study for Cybercrime and Cybersecurity (UMH 8059)",
+   "pt": "Prática adaptativa, simulado e caso prático de Cibercrime e Cibersegurança (UMH 8059)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Fernando Miró Llinares",
+    "cita": "Miró Llinares, F.",
+    "orcid": "0000-0001-6379-5857"
+   },
+   {
+    "n": "Mario Santisteban Galarza",
+    "cita": "Santisteban Galarza, M.",
+    "orcid": "0000-0002-6191-3044"
+   },
+   {
+    "n": "Aiala Tejada García de Garayo",
+    "cita": "de Garayo, A. T. G.",
+    "orcid": "0009-0006-1866-5889"
+   }
+  ]
+ },
+ {
+  "id": "finanzia",
+  "nombre": "FinanzIA",
+  "url": "https://fborrasumh.github.io/finanzia/",
+  "repo": "https://github.com/fborrasumh/finanzia",
+  "doi": "10.5281/zenodo.25137414",
+  "uni": "UMH",
+  "tit": "Máster en Administración y Dirección de Empresas (MBA)",
+  "asig": "Dirección Económico-Financiera",
+  "codigo": "3216",
+  "ambito": "asignatura",
+  "rama": "Ciencias Sociales y Jurídicas",
+  "color": "#6A4C93",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Dirección Económica-Financiera (MBA, UMH 3216)",
+   "en": "Learning system for Financial and Economic Management (MBA, UMH 3216)",
+   "pt": "Sistema de aprendizagem de Direção Econômico-Financeira (MBA, UMH 3216)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Francisco González Carbonell",
+    "cita": "González Carbonell, J. F.",
+    "orcid": ""
+   },
+   {
+    "n": "José Antonio Cavero Rubio",
+    "cita": "Cavero Rubio, J. A.",
+    "orcid": ""
+   },
+   {
+    "n": "María Victoria Ferrández Serrano",
+    "cita": "Ferrández Serrano, M. V.",
+    "orcid": ""
+   },
+   {
+    "n": "Julio Naranjo Berenguer",
+    "cita": "Naranjo Berenguer, J.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "controlmotoria",
+  "nombre": "ControlMotorIA",
+  "url": "https://fborrasumh.github.io/controlmotoria/",
+  "repo": "https://github.com/fborrasumh/controlmotoria",
+  "doi": "10.5281/zenodo.23990315",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias de la Actividad Física y del Deporte",
+  "asig": "Control Motor",
+  "codigo": "949",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio y práctica adaptativa de Control Motor (UMH 949)",
+   "en": "Motor Control lab and adaptive practice (UMH 949)",
+   "pt": "Laboratório e prática adaptativa de Controle Motor (UMH 949)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Francisco Javier Moreno Hernández",
+    "cita": "Moreno Hernández, F. J.",
+    "orcid": "0000-0002-2520-892X"
+   }
+  ]
+ },
+ {
+  "id": "paradeportia",
+  "nombre": "ParaDeportIA",
+  "url": "https://fborrasumh.github.io/paradeportia/",
+  "repo": "https://github.com/fborrasumh/paradeportia",
+  "doi": "10.5281/zenodo.25137838",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias de la Actividad Física y del Deporte",
+  "asig": "Actividad Física y Deportes Adaptados",
+  "codigo": "1618",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Actividad Física y Deportes Adaptados (CAFD, UMH 1618)",
+   "en": "Learning system for Adapted Physical Activity and Sport (Sport Sciences, UMH 1618)",
+   "pt": "Sistema de aprendizagem de Atividade Física e Esportes Adaptados (Ciências do Esporte, UMH 1618)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Raúl Reina Vaíllo",
+    "cita": "Reina Vaíllo, R.",
+    "orcid": "0000-0003-0279-7802"
+   },
+   {
+    "n": "Alba Roldán Romero",
+    "cita": "Roldán Romero, A.",
+    "orcid": "0000-0001-5232-5825"
+   },
+   {
+    "n": "Charlotte Katrien Messiaen De Smet",
+    "cita": "De Smet, C. K. M.",
+    "orcid": "0000-0002-6363-4145"
+   }
+  ]
+ },
+ {
+  "id": "planificaia",
+  "nombre": "PlanificaIA",
+  "url": "https://fborrasumh.github.io/planificaia/",
+  "repo": "https://github.com/fborrasumh/planificaia",
+  "doi": "10.5281/zenodo.23091369",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias de la Actividad Física y del Deporte",
+  "asig": "Planificación del Entrenamiento Deportivo",
+  "codigo": "1617",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Tu temporada de entrenamiento, con un tutor que pregunta pero no escribe por ti",
+   "en": "Your training season, with a tutor that asks but does not write for you",
+   "pt": "Sua temporada de treinamento, com um tutor que pergunta mas não escreve por você"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Manuel Moya Ramón",
+    "cita": "Moya Ramón, M.",
+    "orcid": "0000-0002-2291-5899"
+   }
+  ]
+ },
+ {
+  "id": "planificaia-docente",
+  "nombre": "PlanificaIA Docente",
+  "url": "https://fborrasumh.github.io/planificaia-docente/",
+  "repo": "https://github.com/fborrasumh/planificaia-docente",
+  "doi": "10.5281/zenodo.23091372",
+  "uni": "UMH",
+  "tit": "Grado en Ciencias de la Actividad Física y del Deporte",
+  "asig": "Planificación del Entrenamiento Deportivo",
+  "codigo": "1617",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Evalúa temporadas de entrenamiento por rúbrica: la IA propone, tú decides",
+   "en": "Grade training seasons against a rubric: AI proposes, you decide",
+   "pt": "Avalie temporadas de treinamento por rubrica: a IA propõe, você decide"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Manuel Moya Ramón",
+    "cita": "Moya Ramón, M.",
+    "orcid": "0000-0002-2291-5899"
+   }
+  ]
+ },
+ {
+  "id": "cromatia",
+  "nombre": "CromatIA",
+  "url": "https://fborrasumh.github.io/cromatia/",
+  "repo": "https://github.com/fborrasumh/cromatia",
+  "doi": "10.5281/zenodo.23385805",
+  "uni": "UMH",
+  "tit": "Grado en Farmacia",
+  "asig": "Técnicas Instrumentales",
+  "codigo": "1708",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Simulador de HPLC",
+   "en": "HPLC simulator",
+   "pt": "Simulador de HPLC"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Enrique Barrajón Catalán",
+    "cita": "Barrajón Catalán, E.",
+    "orcid": "0000-0001-8113-0795"
+   }
+  ]
+ },
+ {
+  "id": "disolvia",
+  "nombre": "DisolvIA",
+  "url": "https://fborrasumh.github.io/disolvia/",
+  "repo": "https://github.com/fborrasumh/disolvia",
+  "doi": "10.5281/zenodo.23168927",
+  "uni": "UMH",
+  "tit": "Grado en Farmacia",
+  "asig": "Fisicoquímica",
+  "codigo": "1707",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Misiones de disoluciones y fisicoquímica que se adaptan a tus fallos",
+   "en": "Solutions and physical-chemistry missions that adapt to your mistakes",
+   "pt": "Missões de soluções e físico-química que se adaptam aos seus erros"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Montserrat Varea Morcillo",
+    "cita": "Varea Morcillo, M.",
+    "orcid": "0000-0001-9153-4953"
+   }
+  ]
+ },
+ {
+  "id": "farmacoforia",
+  "nombre": "FarmacoforIA",
+  "url": "https://fborrasumh.github.io/farmacoforia/",
+  "repo": "https://github.com/fborrasumh/farmacoforia",
+  "doi": "10.5281/zenodo.23416307",
+  "uni": "UMH",
+  "tit": "Grado en Farmacia",
+  "asig": "Química Farmacéutica I",
+  "codigo": "1692",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Química Farmacéutica I · Grado en Farmacia",
+   "en": "Medicinal Chemistry I · Degree in Pharmacy",
+   "pt": "Química Farmacêutica I · Graduação em Farmácia"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Nathalie Zink Lorre",
+    "cita": "Zink Lorre, N.",
+    "orcid": "0000-0003-3081-995X"
+   }
+  ]
+ },
+ {
+  "id": "galenia",
+  "nombre": "GalenIA",
+  "url": "https://fborrasumh.github.io/galenia/",
+  "repo": "https://github.com/fborrasumh/galenia",
+  "doi": "10.5281/zenodo.23662857",
+  "uni": "UMH",
+  "tit": "Grado en Farmacia",
+  "asig": "Galénica II",
+  "codigo": "1680",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Galénica II: estabilidad, sistemas dispersos, GMP y envasado",
+   "en": "Pharmaceutics II: stability, disperse systems, GMP and packaging",
+   "pt": "Galênica II: estabilidade, sistemas dispersos, BPF e embalagem"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Enrique Barrajón Catalán",
+    "cita": "Barrajón Catalán, E.",
+    "orcid": "0000-0001-8113-0795"
+   }
+  ]
+ },
+ {
+  "id": "inorganicia",
+  "nombre": "InorgánicIA",
+  "url": "https://fborrasumh.github.io/inorganicia/",
+  "repo": "https://github.com/fborrasumh/inorganicia",
+  "doi": "10.5281/zenodo.24786551",
+  "uni": "UMH",
+  "tit": "Grado en Farmacia",
+  "asig": "Química General e Inorgánica",
+  "codigo": "1159",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Química General e Inorgánica (Farmacia)",
+   "en": "General and Inorganic Chemistry (Pharmacy)",
+   "pt": "Química General e Inorgánica (Farmacia)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Ricardo Mallavia Marín",
+    "cita": "Mallavia Marín, R.",
+    "orcid": "0000-0001-8058-1009"
+   },
+   {
+    "n": "Rocío Díaz Puertas",
+    "cita": "Díaz Puertas, R.",
+    "orcid": "0000-0002-3288-5697"
+   }
+  ]
+ },
+ {
+  "id": "laboratoria",
+  "nombre": "LaboratorIA",
+  "url": "https://fborrasumh.github.io/laboratoria/",
+  "repo": "https://github.com/fborrasumh/laboratoria",
+  "doi": "10.5281/zenodo.23451768",
+  "uni": "UMH",
+  "tit": "Grado en Farmacia",
+  "asig": "Técnicas de Laboratorio",
+  "codigo": "1160",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Prepara tus prácticas de laboratorio de química antes de entrar",
+   "en": "Prepare your chemistry lab sessions before you go in",
+   "pt": "Prepare suas aulas práticas de laboratório de química antes de entrar"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Jorge Follana Berná",
+    "cita": "Follana Berná, J.",
+    "orcid": "0000-0002-0142-0520"
+   }
+  ]
+ },
+ {
+  "id": "biopyia",
+  "nombre": "BioPyIA",
+  "url": "https://fborrasumh.github.io/biopyia/",
+  "repo": "https://github.com/fborrasumh/biopyia",
+  "doi": "10.5281/zenodo.23198314",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Bioestadística",
+  "codigo": "1964",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Bioestadística con Python",
+   "en": "Biostatistics with Python",
+   "pt": "Bioestatística com Python"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "familia",
+  "nombre": "FamilIA",
+  "url": "https://fborrasumh.github.io/familia/",
+  "repo": "https://github.com/fborrasumh/familia",
+  "doi": "10.5281/zenodo.24128865",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Medicina Familiar y Comunitaria",
+  "codigo": "1960",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Sistema de aprendizaje de Medicina Familiar y Comunitaria: práctica adaptativa, pacientes simulados por voz y simulacros",
+   "en": "Learning system for Family and Community Medicine: adaptive practice, voice-based simulated patients and mock exams",
+   "pt": "Sistema de aprendizagem de Medicina de Família e Comunidade: prática adaptativa, pacientes simulados por voz e simulados"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Domingo Luis Orozco Beltrán",
+    "cita": "Orozco Beltrán, D. L.",
+    "orcid": "0000-0002-8231-2635"
+   },
+   {
+    "n": "María Concepción Carratalá Munuera",
+    "cita": "Carratalá Munuera, M. C.",
+    "orcid": "0000-0002-1303-6294"
+   },
+   {
+    "n": "Salvador Pertusa Martínez",
+    "cita": "Pertusa Martínez, S.",
+    "orcid": ""
+   },
+   {
+    "n": "Juan Manuel Zazo Menargues",
+    "cita": "Zazo Menargues, J. M.",
+    "orcid": ""
+   },
+   {
+    "n": "Vicente Francisco Gil Guillén",
+    "cita": "Gil Guillén, V. F.",
+    "orcid": "0000-0003-3793-9786"
+   },
+   {
+    "n": "Manuel Sánchez Mollá",
+    "cita": "Sánchez Mollá, M.",
+    "orcid": ""
+   },
+   {
+    "n": "Enrique Hermida Campa",
+    "cita": "Hermida Campa, E.",
+    "orcid": ""
+   },
+   {
+    "n": "Adriana López-Pineda",
+    "cita": "López-Pineda, A.",
+    "orcid": "0000-0002-2117-0178"
+   },
+   {
+    "n": "Rafael Piñol Pleguezuelos",
+    "cita": "Piñol Pleguezuelos, R.",
+    "orcid": ""
+   },
+   {
+    "n": "Manuel Carlos Salas Tomás",
+    "cita": "Salas Tomás, M. C.",
+    "orcid": ""
+   },
+   {
+    "n": "Concepción Sánchez Botella",
+    "cita": "Sánchez Botella, C.",
+    "orcid": ""
+   },
+   {
+    "n": "Rafael Gandulla Soriano",
+    "cita": "Gandulla Soriano, R.",
+    "orcid": ""
+   },
+   {
+    "n": "María José Ramos Maestre",
+    "cita": "Ramos Maestre, M. J.",
+    "orcid": ""
+   },
+   {
+    "n": "Inmaculada Candela García",
+    "cita": "Candela García, I.",
+    "orcid": ""
+   },
+   {
+    "n": "Ana Margarita González Ferreño",
+    "cita": "González Ferreño, A. M.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "inmunia",
+  "nombre": "InmunIA",
+  "url": "https://fborrasumh.github.io/inmunia/",
+  "repo": "https://github.com/fborrasumh/inmunia",
+  "doi": "10.5281/zenodo.24477918",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Inmunología y Alergología",
+  "codigo": "1947",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Inmunología y Alergología",
+   "en": "Immunology and Allergology",
+   "pt": "Inmunología y Alergología"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Esther Caparrós Cayuela",
+    "cita": "Caparrós Cayuela, E.",
+    "orcid": "0000-0002-9681-0408"
+   }
+  ]
+ },
+ {
+  "id": "itineraria",
+  "nombre": "ItinerarIA",
+  "url": "https://fborrasumh.github.io/itineraria/",
+  "repo": "https://github.com/fborrasumh/itineraria",
+  "doi": "10.5281/zenodo.23352037",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Historia de la Medicina, Documentación y Antropología Médica",
+  "codigo": "1019",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Seminarios de Historia de la Medicina con pacientes simulados",
+   "en": "History of Medicine seminars with simulated patients",
+   "pt": "Seminários de História da Medicina com pacientes simulados"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Enrique Perdiguero Gil",
+    "cita": "Perdiguero Gil, E.",
+    "orcid": "0000-0003-0870-3512"
+   }
+  ]
+ },
+ {
+  "id": "metabolia",
+  "nombre": "MetabolIA",
+  "url": "https://fborrasumh.github.io/metabolia/",
+  "repo": "https://github.com/fborrasumh/metabolia",
+  "doi": "10.5281/zenodo.23591721",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Bioquímica II",
+  "codigo": "1024",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Bioquímica II: metabolismo y nutrición con problemas calculados, test tipo examen y tutor con IA",
+   "en": "Biochemistry II: metabolism and nutrition with computed problems, exam-style tests and an AI tutor",
+   "pt": "Bioquímica II: metabolismo e nutrição com problemas calculados, testes no estilo da prova e tutor com IA"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Luis Miguel Gutiérrez Pérez",
+    "cita": "Gutiérrez Pérez, L. M.",
+    "orcid": "0000-0002-0512-7858"
+   },
+   {
+    "n": "José Heliodoro Villanueva Roig",
+    "cita": "Villanueva Roig, J. H.",
+    "orcid": "0000-0002-4057-2113"
+   },
+   {
+    "n": "Juan Antonio Reig Macià",
+    "cita": "Reig Macià, J. A.",
+    "orcid": "0000-0002-5947-7183"
+   }
+  ]
+ },
+ {
+  "id": "moleculia",
+  "nombre": "MoleculIA",
+  "url": "https://fborrasumh.github.io/moleculia/",
+  "repo": "https://github.com/fborrasumh/moleculia",
+  "doi": "10.5281/zenodo.23591709",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Bioquímica I",
+  "codigo": "1025",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Bioquímica I: problemas calculados, test tipo examen y tutor con IA",
+   "en": "Biochemistry I: computed problems, exam-style tests and an AI tutor",
+   "pt": "Bioquímica I: problemas calculados, testes no estilo da prova e tutor com IA"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Javier Sáez Valero",
+    "cita": "Sáez Valero, J.",
+    "orcid": "0000-0001-7480-320X"
+   },
+   {
+    "n": "José Heliodoro Villanueva Roig",
+    "cita": "Villanueva Roig, J. H.",
+    "orcid": "0000-0002-4057-2113"
+   },
+   {
+    "n": "Luis Miguel Gutiérrez Pérez",
+    "cita": "Gutiérrez Pérez, L. M.",
+    "orcid": "0000-0002-0512-7858"
+   }
+  ]
+ },
+ {
+  "id": "nefria",
+  "nombre": "NefrIA",
+  "url": "https://fborrasumh.github.io/nefria/",
+  "repo": "https://github.com/fborrasumh/nefria",
+  "doi": "10.5281/zenodo.23692688",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Patología Médico-Quirúrgica del Sistema Nefrourinario",
+  "codigo": "1956",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Medicina · Nefrología y Urología",
+   "en": "Medicine · Nephrology and Urology",
+   "pt": "Medicina · Nefrologia e Urologia"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Luis Gómez Pérez",
+    "cita": "Gómez Pérez, L.",
+    "orcid": "0000-0003-1396-0484"
+   }
+  ]
+ },
+ {
+  "id": "preventia",
+  "nombre": "PreventIA",
+  "url": "https://fborrasumh.github.io/preventia/",
+  "repo": "https://github.com/fborrasumh/preventia",
+  "doi": "10.5281/zenodo.24492190",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Medicina Preventiva y Salud Pública",
+  "codigo": "1963",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Medicina Preventiva y Salud Pública",
+   "en": "Preventive Medicine and Public Health",
+   "pt": "Medicina Preventiva y Salud Pública"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Asunción Pastor Valero",
+    "cita": "Pastor Valero, M. A.",
+    "orcid": "0000-0001-9282-5787"
+   },
+   {
+    "n": "María Teresa Gea Velázquez de Castro",
+    "cita": "de Castro, M. T. G. V.",
+    "orcid": ""
+   },
+   {
+    "n": "Juana Requena Puche",
+    "cita": "Requena Puche, J.",
+    "orcid": ""
+   }
+  ]
+ },
+ {
+  "id": "psicomedia",
+  "nombre": "PsicoMedIA",
+  "url": "https://fborrasumh.github.io/psicomedia/",
+  "repo": "https://github.com/fborrasumh/psicomedia",
+  "doi": "10.5281/zenodo.23591665",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Psicología",
+  "codigo": "1018",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Psicología · Grado en Medicina",
+   "en": "Psychology · Degree in Medicine",
+   "pt": "Psicologia · Graduação em Medicina"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Sofía López Roig",
+    "cita": "López Roig, S.",
+    "orcid": "0000-0001-5303-4085"
+   },
+   {
+    "n": "Ainara Nardi Rodríguez",
+    "cita": "Nardi Rodríguez, A.",
+    "orcid": "0000-0003-3219-4973"
+   },
+   {
+    "n": "María de los Ángeles Pastor Mira",
+    "cita": "Pastor Mira, M. d. l. Á.",
+    "orcid": "0000-0002-9574-1666"
+   }
+  ]
+ },
+ {
+  "id": "pymedia",
+  "nombre": "PyMedIA",
+  "url": "https://fborrasumh.github.io/pymedia/",
+  "repo": "https://github.com/fborrasumh/pymedia",
+  "doi": "10.5281/zenodo.23187316",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Bioestadística",
+  "codigo": "1964",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Python con casos clínicos",
+   "en": "Python with clinical cases",
+   "pt": "Python com casos clínicos"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "sindromia",
+  "nombre": "SindromIA",
+  "url": "https://fborrasumh.github.io/sindromia/",
+  "repo": "https://github.com/fborrasumh/sindromia",
+  "doi": "10.5281/zenodo.25466098",
+  "uni": "UMH",
+  "tit": "Grado en Medicina",
+  "asig": "Patología General",
+  "codigo": "1931",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Patología General (1931) · Medicina UMH",
+   "en": "General Pathology (1931) · Medicine UMH",
+   "pt": "Patología General (1931) · Medicina UMH"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "José Manuel Ramos Rincón",
+    "cita": "Ramos Rincón, J. M.",
+    "orcid": "0000-0002-6501-9867"
+   }
+  ]
+ },
+ {
+  "id": "psicohistoria",
+  "nombre": "PsicoHistorIA",
+  "url": "https://fborrasumh.github.io/psicohistoria/",
+  "repo": "https://github.com/fborrasumh/psicohistoria",
+  "doi": "10.5281/zenodo.25251665",
+  "uni": "UMH",
+  "tit": "Grado en Psicología",
+  "asig": "Historia de la Psicología",
+  "codigo": "942",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio y debates de Historia de la Psicología (Psicología, UMH 942)",
+   "en": "History of Psychology laboratory and debates (Psychology, UMH 942)",
+   "pt": "Laboratório e debates de História da Psicologia (Psicologia, UMH 942)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Beatriz Martín del Río",
+    "cita": "del Río, B. M.",
+    "orcid": "0000-0002-3917-4556"
+   }
+  ]
+ },
+ {
+  "id": "salubria",
+  "nombre": "SalubrIA",
+  "url": "https://fborrasumh.github.io/salubria/",
+  "repo": "https://github.com/fborrasumh/salubria",
+  "doi": "10.5281/zenodo.24515008",
+  "uni": "UMH",
+  "tit": "Grado en Terapia Ocupacional",
+  "asig": "Salud Pública",
+  "codigo": "2071",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Salud Pública · Terapia Ocupacional",
+   "en": "Public Health · Occupational Therapy",
+   "pt": "Salud Pública · Terapia Ocupacional"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Manuela García de la Hera",
+    "cita": "la Hera, M. G. d.",
+    "orcid": "0000-0001-5742-2704"
+   },
+   {
+    "n": "Laura Torres Collado",
+    "cita": "Torres Collado, L.",
+    "orcid": "0000-0003-2842-1344"
+   }
+  ]
+ },
+ {
+  "id": "umh8694",
+  "nombre": "umh8694",
+  "url": "https://campusia-emotionmaster.github.io/umh8694/",
+  "repo": "https://github.com/campusia-emotionmaster/umh8694",
+  "doi": "10.5281/zenodo.25249341",
+  "uni": "UMH",
+  "tit": "Máster Erasmus Mundus EMOTION en Ciencias en Salud y Cuidado de la Piel",
+  "asig": "Anatomía y fisiología de la piel y sus anejos",
+  "codigo": "8694",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorios interactivos de anatomía y fisiología de la piel: corte explorable, microscopio virtual, simuladores de barrera, termorregulación, tacto, sol y vitamina D, piel y edad, y misión de regeneración; retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "en": "Laboratorios interactivos de anatomía y fisiología de la piel: corte explorable, microscopio virtual, simuladores de barrera, termorregulación, tacto, sol y vitamina D, piel y edad, y misión de regeneración; retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "pt": "Laboratorios interactivos de anatomía y fisiología de la piel: corte explorable, microscopio virtual, simuladores de barrera, termorregulación, tacto, sol y vitamina D, piel y edad, y misión de regeneración; retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Michela Bosetti",
+    "cita": "Bosetti, M.",
+    "orcid": "0000-0002-3682-8702"
+   },
+   {
+    "n": "Dmitry Lim",
+    "cita": "Lim, D.",
+    "orcid": "0000-0002-4316-2654"
+   }
+  ]
+ },
+ {
+  "id": "umh8696",
+  "nombre": "umh8696",
+  "url": "https://campusia-emotionmaster.github.io/umh8696/",
+  "repo": "https://github.com/campusia-emotionmaster/umh8696",
+  "doi": "10.5281/zenodo.25303810",
+  "uni": "UMH",
+  "tit": "Máster Erasmus Mundus EMOTION en Ciencias en Salud y Cuidado de la Piel",
+  "asig": "Estadística, análisis de datos y epidemiología",
+  "codigo": "8696",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorios interactivos de estadística, análisis de datos y epidemiología: describir datos, pruebas diagnósticas, muestreo, inferencia, potencia, comparaciones múltiples, metanálisis y medidas epidemiológicas, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "en": "Laboratorios interactivos de estadística, análisis de datos y epidemiología: describir datos, pruebas diagnósticas, muestreo, inferencia, potencia, comparaciones múltiples, metanálisis y medidas epidemiológicas, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "pt": "Laboratorios interactivos de estadística, análisis de datos y epidemiología: describir datos, pruebas diagnósticas, muestreo, inferencia, potencia, comparaciones múltiples, metanálisis y medidas epidemiológicas, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Maurizio Rinaldi",
+    "cita": "Rinaldi, M.",
+    "orcid": "0000-0003-1346-1634"
+   },
+   {
+    "n": "Sarah Cargnin",
+    "cita": "Cargnin, S.",
+    "orcid": "0000-0001-6242-7817"
+   },
+   {
+    "n": "Francesco Barone-Adesi",
+    "cita": "Barone-Adesi, F.",
+    "orcid": "0000-0003-1550-436X"
+   }
+  ]
+ },
+ {
+  "id": "umh8708",
+  "nombre": "umh8708",
+  "url": "https://campusia-emotionmaster.github.io/umh8708/",
+  "repo": "https://github.com/campusia-emotionmaster/umh8708",
+  "doi": "10.5281/zenodo.25304911",
+  "uni": "UMH",
+  "tit": "Máster Erasmus Mundus EMOTION en Ciencias en Salud y Cuidado de la Piel",
+  "asig": "Desarrollo de nuevos productos para el cuidado de la piel",
+  "codigo": "8708",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorios interactivos de desarrollo de productos para el cuidado de la piel: ensayos de alto rendimiento, embudo de cribado, dosis–respuesta, bibliotecas combinatorias, vehiculización, patentabilidad, reposicionamiento y precio, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "en": "Laboratorios interactivos de desarrollo de productos para el cuidado de la piel: ensayos de alto rendimiento, embudo de cribado, dosis–respuesta, bibliotecas combinatorias, vehiculización, patentabilidad, reposicionamiento y precio, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "pt": "Laboratorios interactivos de desarrollo de productos para el cuidado de la piel: ensayos de alto rendimiento, embudo de cribado, dosis–respuesta, bibliotecas combinatorias, vehiculización, patentabilidad, reposicionamiento y precio, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Asia Fernández-Carvajal",
+    "cita": "Fernández-Carvajal, A.",
+    "orcid": "0000-0003-2741-1427"
+   },
+   {
+    "n": "Isabel Devesa Giner",
+    "cita": "Devesa Giner, I.",
+    "orcid": "0000-0003-0922-453X"
+   },
+   {
+    "n": "Magdalena Nikolaeva-Koleva",
+    "cita": "Nikolaeva-Koleva, M.",
+    "orcid": "0000-0002-2617-3108"
+   }
+  ]
+ },
+ {
+  "id": "umh8709",
+  "nombre": "umh8709",
+  "url": "https://campusia-emotionmaster.github.io/umh8709/",
+  "repo": "https://github.com/campusia-emotionmaster/umh8709",
+  "doi": "10.5281/zenodo.25336409",
+  "uni": "UMH",
+  "tit": "Máster Erasmus Mundus EMOTION en Ciencias en Salud y Cuidado de la Piel",
+  "asig": "Técnicas analíticas de productos e ingredientes",
+  "codigo": "8709",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorios interactivos de técnicas analíticas de productos e ingredientes cosméticos: calibración y límites, espectroscopía UV-Vis, cromatografía, reología, trazas y conformidad, preparación de muestra y efecto matriz, control de calidad y mapa normativo, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "en": "Laboratorios interactivos de técnicas analíticas de productos e ingredientes cosméticos: calibración y límites, espectroscopía UV-Vis, cromatografía, reología, trazas y conformidad, preparación de muestra y efecto matriz, control de calidad y mapa normativo, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "pt": "Laboratorios interactivos de técnicas analíticas de productos e ingredientes cosméticos: calibración y límites, espectroscopía UV-Vis, cromatografía, reología, trazas y conformidad, preparación de muestra y efecto matriz, control de calidad y mapa normativo, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Enrique Barrajón-Catalán",
+    "cita": "Barrajón-Catalán, E.",
+    "orcid": "0000-0001-8113-0795"
+   },
+   {
+    "n": "Rocío Díaz-Puertas",
+    "cita": "Díaz-Puertas, R.",
+    "orcid": "0000-0002-3288-5697"
+   },
+   {
+    "n": "Vicente Micol",
+    "cita": "Micol, V.",
+    "orcid": "0000-0001-8089-0696"
+   },
+   {
+    "n": "Francisco Javier Álvarez-Martínez",
+    "cita": "Javier Álvarez-Martínez, F.",
+    "orcid": "0000-0002-5275-1282"
+   },
+   {
+    "n": "María Losada-Echeberría",
+    "cita": "Losada-Echeberría, M.",
+    "orcid": "0000-0002-9083-3692"
+   }
+  ]
+ },
+ {
+  "id": "umh8710",
+  "nombre": "umh8710",
+  "url": "https://campusia-emotionmaster.github.io/umh8710/",
+  "repo": "https://github.com/campusia-emotionmaster/umh8710",
+  "doi": "10.5281/zenodo.25337479",
+  "uni": "UMH",
+  "tit": "Máster Erasmus Mundus EMOTION en Ciencias en Salud y Cuidado de la Piel",
+  "asig": "Modelos de piel in vitro para ensayo y evaluación",
+  "codigo": "8710",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorios interactivos de modelos de piel in vitro para ensayo y evaluación: diseño del ensayo y estadística, capacidad antioxidante, ensayos enzimáticos, cultivo celular, viabilidad y citotoxicidad, predicción in silico, neurocosmética y biología molecular, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "en": "Laboratorios interactivos de modelos de piel in vitro para ensayo y evaluación: diseño del ensayo y estadística, capacidad antioxidante, ensayos enzimáticos, cultivo celular, viabilidad y citotoxicidad, predicción in silico, neurocosmética y biología molecular, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+   "pt": "Laboratorios interactivos de modelos de piel in vitro para ensayo y evaluación: diseño del ensayo y estadística, capacidad antioxidante, ensayos enzimáticos, cultivo celular, viabilidad y citotoxicidad, predicción in silico, neurocosmética y biología molecular, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Herranz-López",
+    "cita": "Herranz-López, M.",
+    "orcid": "0000-0002-1819-7978"
+   },
+   {
+    "n": "Magdalena Nikolaeva-Koleva",
+    "cita": "Nikolaeva-Koleva, M.",
+    "orcid": "0000-0002-2617-3108"
+   },
+   {
+    "n": "Gregorio Fernández-Ballester",
+    "cita": "Fernández-Ballester, G.",
+    "orcid": "0000-0002-5412-8611"
+   },
+   {
+    "n": "Vicente Micol",
+    "cita": "Micol, V.",
+    "orcid": "0000-0001-8089-0696"
+   },
+   {
+    "n": "Enrique Barrajón-Catalán",
+    "cita": "Barrajón-Catalán, E.",
+    "orcid": "0000-0001-8113-0795"
+   },
+   {
+    "n": "Asia Fernández-Carvajal",
+    "cita": "Fernández-Carvajal, A.",
+    "orcid": "0000-0003-2741-1427"
+   }
+  ]
+ },
+ {
+  "id": "posologia",
+  "nombre": "PosologIA",
+  "url": "https://fborrasumh.github.io/posologia/",
+  "repo": "https://github.com/fborrasumh/posologia",
+  "doi": "10.5281/zenodo.25305671",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Farmacocinética Clínica e Individualización Posológica",
+  "asig": "Análisis Farmacocinético y Farmacodinámico II",
+  "codigo": "8780",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio de pacientes virtuales de farmacocinética poblacional (Máster, UMH 8780)",
+   "en": "Virtual patient lab for population pharmacokinetics (Master’s, UMH 8780)",
+   "pt": "Laboratório de pacientes virtuais de farmacocinética populacional (Mestrado, UMH 8780)"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Amelia Ramón López",
+    "cita": "Ramón López, A.",
+    "orcid": "0000-0002-2848-4743"
+   },
+   {
+    "n": "José Ricardo Nalda Molina",
+    "cita": "Nalda Molina, J. R.",
+    "orcid": "0000-0001-7183-6372"
+   }
+  ]
+ },
+ {
+  "id": "umh617",
+  "nombre": "umh617",
+  "url": "https://campusia-masterclinicaquirurgica.github.io/umh617/",
+  "repo": "https://github.com/campusia-masterclinicaquirurgica/umh617",
+  "doi": "10.5281/zenodo.25466114",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Investigación Clínica y Quirúrgica",
+  "asig": "Metodología de investigación I",
+  "codigo": "617",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Ocho laboratorios, práctica de datos con sintaxis de SPSS y Python, editor de protocolo y simulacro de examen para Metodología de investigación I. Máster Universitario en Investigación Clínica y Quirúrgica de la UMH.",
+   "en": "Ocho laboratorios, práctica de datos con sintaxis de SPSS y Python, editor de protocolo y simulacro de examen para Metodología de investigación I. Máster Universitario en Investigación Clínica y Quirúrgica de la UMH.",
+   "pt": "Ocho laboratorios, práctica de datos con sintaxis de SPSS y Python, editor de protocolo y simulacro de examen para Metodología de investigación I. Máster Universitario en Investigación Clínica y Quirúrgica de la UMH."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Emilio Flores Pardo",
+    "cita": "Flores Pardo, E.",
+    "orcid": "0000-0001-7524-0808"
+   },
+   {
+    "n": "José Antonio Quesada Rico",
+    "cita": "Quesada Rico, J. A.",
+    "orcid": "0000-0002-6947-7531"
+   },
+   {
+    "n": "Concepción Carratalá Munuera",
+    "cita": "Carratalá Munuera, C.",
+    "orcid": "0000-0002-1303-6294"
+   },
+   {
+    "n": "Lucy Anne Parker",
+    "cita": "Anne Parker, L.",
+    "orcid": "0000-0002-2362-4057"
+   },
+   {
+    "n": "María Purificación González Delgado",
+    "cita": "González Delgado, M. P.",
+    "orcid": "0000-0002-1192-8475"
+   },
+   {
+    "n": "Javier Muriel Serrano",
+    "cita": "Muriel Serrano, J.",
+    "orcid": "0000-0003-0048-9451"
+   },
+   {
+    "n": "Dolores Marhuenda Amorós",
+    "cita": "Marhuenda Amorós, D.",
+    "orcid": "0000-0002-2192-5497"
+   },
+   {
+    "n": "María José Prieto Castelló",
+    "cita": "Prieto Castelló, M. J.",
+    "orcid": "0000-0002-8897-5392"
+   },
+   {
+    "n": "Domingo Orozco Beltrán",
+    "cita": "Orozco Beltrán, D.",
+    "orcid": "0000-0002-8231-2635"
+   }
+  ]
+ },
+ {
+  "id": "umh3645",
+  "nombre": "umh3645",
+  "url": "https://campusia-mastermedurgencias.github.io/umh3645/",
+  "repo": "https://github.com/campusia-mastermedurgencias/umh3645",
+  "doi": "10.5281/zenodo.25466118",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Medicina de Urgencias-Emergencias",
+  "asig": "Ámbitos, bases bioéticas y seguridad del paciente",
+  "codigo": "3645",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Ocho laboratorios interactivos y un simulacro de examen: urgencia y emergencia, cadena de supervivencia, triaje, transporte sanitario, calidad, lectura crítica, bioética y seguridad del paciente. Máster en Medicina de Urgencias-Emergencias de la UMH.",
+   "en": "Ocho laboratorios interactivos y un simulacro de examen: urgencia y emergencia, cadena de supervivencia, triaje, transporte sanitario, calidad, lectura crítica, bioética y seguridad del paciente. Máster en Medicina de Urgencias-Emergencias de la UMH.",
+   "pt": "Ocho laboratorios interactivos y un simulacro de examen: urgencia y emergencia, cadena de supervivencia, triaje, transporte sanitario, calidad, lectura crítica, bioética y seguridad del paciente. Máster en Medicina de Urgencias-Emergencias de la UMH."
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Pedro Zapater Hernández",
+    "cita": "Zapater Hernández, P.",
+    "orcid": "0000-0001-7927-858X"
+   },
+   {
+    "n": "Cecilia Magdalena Egoavil Rojas",
+    "cita": "Egoavil Rojas, C. M.",
+    "orcid": "0000-0003-0166-4901"
+   },
+   {
+    "n": "Ana Carolina Londoño Ramírez",
+    "cita": "Londoño Ramírez, A. C.",
+    "orcid": "0000-0002-3702-3789"
+   },
+   {
+    "n": "Aarón Gutiérrez Pastor",
+    "cita": "Gutiérrez Pastor, A.",
+    "orcid": "0000-0002-0246-8710"
+   },
+   {
+    "n": "Concepción Carratalá-Munuera",
+    "cita": "Carratalá-Munuera, C.",
+    "orcid": "0000-0002-1303-6294"
+   },
+   {
+    "n": "Isidro Aguado Sempere",
+    "cita": "Aguado Sempere, I.",
+    "orcid": "0000-0003-4625-122X"
+   }
+  ]
+ },
+ {
+  "id": "anamnesia",
+  "nombre": "AnamnesIA",
+  "url": "https://fborrasumh.github.io/anamnesia/",
+  "repo": "https://github.com/fborrasumh/anamnesia",
+  "doi": "10.5281/zenodo.24186888",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Anamnesis",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Primera visita en medicina estética",
+   "en": "First visit in aesthetic medicine",
+   "pt": "Primeira consulta em medicina estética"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "consentia",
+  "nombre": "ConsentIA",
+  "url": "https://fborrasumh.github.io/consentia/",
+  "repo": "https://github.com/fborrasumh/consentia",
+  "doi": "10.5281/zenodo.24187235",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Consentimiento informado",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Consentimiento informado en medicina estética",
+   "en": "Informed consent in aesthetic medicine",
+   "pt": "Consentimento informado em medicina estética"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "cumplia",
+  "nombre": "CumplIA",
+  "url": "https://fborrasumh.github.io/cumplia/",
+  "repo": "https://github.com/fborrasumh/cumplia",
+  "doi": "10.5281/zenodo.24214569",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Cumplimiento normativo",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Cumplimiento legal de la consulta",
+   "en": "Clinic legal compliance",
+   "pt": "Conformidade legal do consultório"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "dermatoscopia",
+  "nombre": "DermatoscopIA",
+  "url": "https://fborrasumh.github.io/dermatoscopia/",
+  "repo": "https://github.com/fborrasumh/dermatoscopia",
+  "doi": "10.5281/zenodo.24203717",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Dermatoscopia",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Dermatoscopia antes de tratar",
+   "en": "Dermoscopy before treating",
+   "pt": "Dermatoscopia antes de tratar"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "esteticia",
+  "nombre": "EstéticIA",
+  "url": "https://fborrasumh.github.io/esteticia/",
+  "repo": "https://github.com/fborrasumh/esteticia",
+  "doi": "10.5281/zenodo.24175185",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Medicina Estética",
+   "en": "Aesthetic Medicine",
+   "pt": "Medicina Estética"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "labia",
+  "nombre": "LabIA",
+  "url": "https://fborrasumh.github.io/labia/",
+  "repo": "https://github.com/fborrasumh/labia",
+  "doi": "10.5281/zenodo.24596668",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Clasificación labial",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Complejidad labial (LCC) y técnica por grado",
+   "en": "Lip complexity (LCC) and technique per grade",
+   "pt": "Complejidad labial (LCC) y técnica por grado"
+  },
+  "autores": [
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "pautia",
+  "nombre": "PautIA",
+  "url": "https://fborrasumh.github.io/pautia/",
+  "repo": "https://github.com/fborrasumh/pautia",
+  "doi": "10.5281/zenodo.24196829",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Pauta de tratamiento",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Registro del procedimiento en medicina estética",
+   "en": "Procedure record in aesthetic medicine",
+   "pt": "Registro do procedimento em medicina estética"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "seguimia",
+  "nombre": "SeguimIA",
+  "url": "https://fborrasumh.github.io/seguimia/",
+  "repo": "https://github.com/fborrasumh/seguimia",
+  "doi": "10.5281/zenodo.24197607",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Seguimiento",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Seguimiento en medicina estética",
+   "en": "Follow-up in aesthetic medicine",
+   "pt": "Acompanhamento em medicina estética"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "urgencia",
+  "nombre": "UrgencIA",
+  "url": "https://fborrasumh.github.io/urgencia/",
+  "repo": "https://github.com/fborrasumh/urgencia",
+  "doi": "10.5281/zenodo.24185970",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Urgencias en la consulta",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Urgencias en medicina estética",
+   "en": "Emergencies in aesthetic medicine",
+   "pt": "Urgências em medicina estética"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "valoria",
+  "nombre": "ValorIA",
+  "url": "https://fborrasumh.github.io/valoria/",
+  "repo": "https://github.com/fborrasumh/valoria",
+  "doi": "10.5281/zenodo.24214890",
+  "uni": "UMH",
+  "tit": "Máster en Medicina Estética Integral y Antienvejecimiento",
+  "asig": "Valoración facial",
+  "codigo": "",
+  "ambito": "titulacion",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Valoración facial y plan por fases",
+   "en": "Facial assessment and phased plan",
+   "pt": "Avaliação facial e plano por fases"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Elena Caride Miana",
+    "cita": "Caride Miana, E.",
+    "orcid": "0000-0002-7620-4857"
+   }
+  ]
+ },
+ {
+  "id": "optimia",
+  "nombre": "OptimIA",
+  "url": "https://fborrasumh.github.io/optimia/",
+  "repo": "https://github.com/fborrasumh/optimia",
+  "doi": "10.5281/zenodo.23352987",
+  "uni": "UMH",
+  "tit": "Máster Universitario en Estadística Computacional y Ciencia de Datos para la Toma de Decisiones",
+  "asig": "Investigación Operativa",
+  "codigo": "2790",
+  "ambito": "asignatura",
+  "rama": "Ingeniería y Arquitectura",
+  "color": "#8A5A12",
+  "galeria": "curada",
+  "desc": {
+   "es": "Investigación Operativa",
+   "en": "Operations Research",
+   "pt": "Pesquisa Operacional"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Laura Antón Sánchez",
+    "cita": "Antón Sánchez, L.",
+    "orcid": "0000-0003-4707-8844"
+   }
+  ]
+ },
+ {
+  "id": "isomorfia",
+  "nombre": "IsomorfIA",
+  "url": "https://fborrasumh.github.io/isomorfia/",
+  "repo": "https://github.com/fborrasumh/isomorfia",
+  "doi": "10.5281/zenodo.23125394",
+  "uni": "UMH",
+  "tit": "Grado en Ingeniería Eléctrica",
+  "asig": "Automatización Industrial",
+  "codigo": "2210",
+  "ambito": "asignatura",
+  "rama": "Ingeniería y Arquitectura",
+  "color": "#8A5A12",
+  "galeria": "curada",
+  "desc": {
+   "es": "Enunciados isomorfos y validación GRAFCET",
+   "en": "Isomorphic problem statements and GRAFCET validation",
+   "pt": "Enunciados isomorfos e validação GRAFCET"
+  },
+  "autores": [
+   {
+    "n": "Ramón Ñeco García",
+    "cita": "Ñeco García, R.",
+    "orcid": "0000-0002-4338-3692"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "circuitia",
+  "nombre": "CircuitIA",
+  "url": "https://fborrasumh.github.io/circuitia/",
+  "repo": "https://github.com/fborrasumh/circuitia",
+  "doi": "10.5281/zenodo.23137449",
+  "uni": "UMH",
+  "tit": "Grado en Ingeniería Eléctrica",
+  "asig": "Teoría de Circuitos",
+  "codigo": "2206",
+  "ambito": "asignatura",
+  "rama": "Ingeniería y Arquitectura",
+  "color": "#8A5A12",
+  "galeria": "curada",
+  "desc": {
+   "es": "Problemas de circuitos con esquema y solución calculada: un ejercicio distinto para cada estudiante",
+   "en": "Circuit problems with schematic and computed solution: a different exercise for every student",
+   "pt": "Problemas de circuitos com esquema e solução calculada: um exercício diferente para cada estudante"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Susana Fernández de Ávila",
+    "cita": "de Ávila, S. F.",
+    "orcid": "0009-0003-3155-6458"
+   }
+  ]
+ },
+ {
+  "id": "normativia",
+  "nombre": "NormativIA",
+  "url": "https://fborrasumh.github.io/normativia/",
+  "repo": "https://github.com/fborrasumh/normativia",
+  "doi": "10.5281/zenodo.23430567",
+  "uni": "UMH",
+  "tit": "Grado en Ingeniería Eléctrica",
+  "asig": "Instalaciones Eléctricas de B.T.",
+  "codigo": "2225",
+  "ambito": "asignatura",
+  "rama": "Ingeniería y Arquitectura",
+  "color": "#8A5A12",
+  "galeria": "curada",
+  "desc": {
+   "es": "Normativa aplicable a instalaciones de baja tensión, con fuentes trazadas",
+   "en": "Regulations applicable to low-voltage installations, with traced sources",
+   "pt": "Normas aplicáveis a instalações de baixa tensão, com fontes rastreadas"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Sergio Valero Verdú",
+    "cita": "Valero Verdú, S.",
+    "orcid": "0000-0002-9222-9173"
+   }
+  ]
+ },
+ {
+  "id": "odo105",
+  "nombre": "ODO-105",
+  "url": "https://campusia-unphu.github.io/odo105/",
+  "repo": "https://github.com/campusia-unphu/odo105",
+  "doi": "10.5281/zenodo.25211972",
+  "uni": "UNPHU",
+  "tit": "Doctor en Odontología",
+  "asig": "Principios de Odontología",
+  "codigo": "ODO-105",
+  "ambito": "asignatura",
+  "rama": "Ciencias de la Salud",
+  "color": "#BD2A34",
+  "galeria": "curada",
+  "desc": {
+   "es": "Tutor de IA estructurado para ODO-105 Principios de Odontología (Doctor en Odontología, UNPHU), basado en el diseño de Kestin et al. (2025).",
+   "en": "Tutor de IA estructurado para ODO-105 Principios de Odontología (Doctor en Odontología, UNPHU), basado en el diseño de Kestin et al. (2025).",
+   "pt": "Tutor de IA estructurado para ODO-105 Principios de Odontología (Doctor en Odontología, UNPHU), basado en el diseño de Kestin et al. (2025)."
+  },
+  "autores": [
+   {
+    "n": "Napoleón Berges-González",
+    "cita": "Berges-González, N.",
+    "orcid": "0000-0002-4498-1475"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "mat330",
+  "nombre": "MAT-330",
+  "url": "https://campusia-unphu.github.io/mat330/",
+  "repo": "https://github.com/campusia-unphu/mat330",
+  "doi": "10.5281/zenodo.25211093",
+  "uni": "UNPHU",
+  "tit": "Ingeniería Civil",
+  "asig": "Estadística para Ingenieros",
+  "codigo": "MAT-330",
+  "ambito": "asignatura",
+  "rama": "Ingeniería y Arquitectura",
+  "color": "#8A5A12",
+  "galeria": "curada",
+  "desc": {
+   "es": "Tutor de IA estructurado de Estadística para Ingenieros",
+   "en": "Tutor de IA estructurado de Estadística para Ingenieros",
+   "pt": "Tutor de IA estructurado de Estadística para Ingenieros"
+  },
+  "autores": [
+   {
+    "n": "Jaime Vladimir González De La Cruz",
+    "cita": "La Cruz, J. V. G. D.",
+    "orcid": "0009-0004-3458-9578"
+   },
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   }
+  ]
+ },
+ {
+  "id": "agroprecisionia",
+  "nombre": "AgroPrecisiónIA",
+  "url": "https://fborrasumh.github.io/agroprecisionia/",
+  "repo": "https://github.com/fborrasumh/agroprecisionia",
+  "doi": "10.5281/zenodo.23801221",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Agricultura de Precisión",
+  "codigo": "0811BAP9UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio autónomo de agricultura de precisión",
+   "en": "Self-study lab for precision agriculture",
+   "pt": "Laboratório autônomo de agricultura de precisão"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Paúl Santiago Ortiz Tirado",
+    "cita": "Ortiz Tirado, P. S.",
+    "orcid": "0000-0001-5004-1466"
+   }
+  ]
+ },
+ {
+  "id": "atmosferia",
+  "nombre": "AtmosferIA",
+  "url": "https://fborrasumh.github.io/atmosferia/",
+  "repo": "https://github.com/fborrasumh/atmosferia",
+  "doi": "10.5281/zenodo.23733988",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Meteorología y Climatología",
+  "codigo": "0811BMC3UB-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Meteorología, climatología y agrometeorología con mapas, gráficos interactivos y problemas individualizados",
+   "en": "Meteorology, climatology and agrometeorology with maps, interactive charts and individual problems",
+   "pt": "Meteorologia, climatologia e agrometeorologia com mapas, gráficos interativos e problemas individualizados"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Francisco Javier Méndez Bravo",
+    "cita": "Méndez Bravo, F. J.",
+    "orcid": "0009-0005-4934-6533"
+   }
+  ]
+ },
+ {
+  "id": "chakria",
+  "nombre": "ChakrIA",
+  "url": "https://fborrasumh.github.io/chakria/",
+  "repo": "https://github.com/fborrasumh/chakria",
+  "doi": "10.5281/zenodo.23681361",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Agroecología Agrícola",
+  "codigo": "0811BIT1AA6UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Agroecología: validar prácticas y productos ancestrales",
+   "en": "Agroecology: validating ancestral practices and products",
+   "pt": "Agroecologia: validar práticas e produtos ancestrais"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "María Cristina Silva Cazar",
+    "cita": "Silva Cazar, M. C.",
+    "orcid": "0009-0000-2440-3267"
+   }
+  ]
+ },
+ {
+  "id": "clorofilia",
+  "nombre": "ClorofilIA",
+  "url": "https://fborrasumh.github.io/clorofilia/",
+  "repo": "https://github.com/fborrasumh/clorofilia",
+  "doi": "10.5281/zenodo.23676087",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Fisiología Vegetal",
+  "codigo": "0811BFV4UB-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Fisiología vegetal con problemas individualizados, simuladores y portafolio de campo",
+   "en": "Plant physiology with individual problems, simulators and a field portfolio",
+   "pt": "Fisiologia vegetal com problemas individualizados, simuladores e portfólio de campo"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Guillermo Alexander Jácome Sarchi",
+    "cita": "Jácome Sarchi, G. A.",
+    "orcid": "0009-0009-5311-2544"
+   }
+  ]
+ },
+ {
+  "id": "cosechia",
+  "nombre": "CosechIA",
+  "url": "https://fborrasumh.github.io/cosechia/",
+  "repo": "https://github.com/fborrasumh/cosechia",
+  "doi": "10.5281/zenodo.23744547",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Sistemas de Producción de Cultivos de Ciclo Corto",
+  "codigo": "ASPUPPP25",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Del semillero a la cosecha: planificación de cultivos de ciclo corto",
+   "en": "From seedbed to harvest: planning short-cycle crops",
+   "pt": "Da sementeira à colheita: planejamento de culturas de ciclo curto"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Segundo Ramiro Mora Quilismal",
+    "cita": "Mora Quilismal, S. R.",
+    "orcid": "0000-0003-0487-4883"
+   }
+  ]
+ },
+ {
+  "id": "crianzia",
+  "nombre": "CrianzIA",
+  "url": "https://fborrasumh.github.io/crianzia/",
+  "repo": "https://github.com/fborrasumh/crianzia",
+  "doi": "10.5281/zenodo.24089483",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Sistemas de Producción de Especies Menores y Acuícolas",
+  "codigo": "0811BSPEMA6UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Del corral al estanque: planificación de granjas de especies menores y acuícolas",
+   "en": "From pen to pond: planning small livestock and aquaculture farms",
+   "pt": "Do curral ao tanque: planejamento de criações de pequenas espécies e aquícolas"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Jose Alfonso Angel Armas",
+    "cita": "Angel Armas, J. A.",
+    "orcid": "0009-0001-4066-1028"
+   }
+  ]
+ },
+ {
+  "id": "fertilia",
+  "nombre": "FertilIA",
+  "url": "https://fborrasumh.github.io/fertilia/",
+  "repo": "https://github.com/fborrasumh/fertilia",
+  "doi": "10.5281/zenodo.23686264",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Nutrición Vegetal",
+  "codigo": "0811BNV5UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Nutrición vegetal con problemas individualizados, diagnóstico de suelo y foliar y plan de fertilización",
+   "en": "Plant nutrition with individual problems, soil and leaf diagnosis and a fertilization plan",
+   "pt": "Nutrição vegetal com problemas individualizados, diagnóstico de solo e foliar e plano de adubação"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Haddy Daniela Jácome Lucero",
+    "cita": "Jácome Lucero, H. D.",
+    "orcid": "0009-0006-5228-3905"
+   }
+  ]
+ },
+ {
+  "id": "fitopatia",
+  "nombre": "FitopatIA",
+  "url": "https://fborrasumh.github.io/fitopatia/",
+  "repo": "https://github.com/fborrasumh/fitopatia",
+  "doi": "10.5281/zenodo.23702307",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Fitopatología",
+  "codigo": "0811BF4UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Fitopatología: diagnóstico, patometría, epidemiología y manejo integrado de enfermedades",
+   "en": "Plant pathology: diagnosis, disease assessment, epidemiology and integrated disease management",
+   "pt": "Fitopatologia: diagnóstico, patometria, epidemiologia e manejo integrado de doenças"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Carlos David Herrera Ramírez",
+    "cita": "Herrera Ramírez, C. D.",
+    "orcid": "0000-0001-6155-905X"
+   }
+  ]
+ },
+ {
+  "id": "homeostasia",
+  "nombre": "HomeostasIA",
+  "url": "https://fborrasumh.github.io/homeostasia/",
+  "repo": "https://github.com/fborrasumh/homeostasia",
+  "doi": "10.5281/zenodo.23880777",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Fisiología Animal",
+  "codigo": "0811BFA5UB-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio de Fisiología Animal con simuladores, casos y tutor de IA",
+   "en": "Animal Physiology lab with simulators, cases and an AI tutor",
+   "pt": "Laboratório de Fisiologia Animal com simuladores, casos e tutor de IA"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Cindy Carolina López Guerrero",
+    "cita": "López Guerrero, C. C.",
+    "orcid": "0009-0008-5036-8416"
+   }
+  ]
+ },
+ {
+  "id": "inferencia",
+  "nombre": "InferencIA",
+  "url": "https://fborrasumh.github.io/inferencia/",
+  "repo": "https://github.com/fborrasumh/inferencia",
+  "doi": "10.5281/zenodo.23803718",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Estadística Inferencial y Diseño Experimental",
+  "codigo": "0811BEIDE6UB-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio de estadística inferencial y diseño experimental agropecuario",
+   "en": "Inferential statistics and agricultural experimental design lab",
+   "pt": "Laboratório de estatística inferencial e delineamento experimental agropecuário"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Jhon Jairo Peña Benitez",
+    "cita": "Peña Benitez, J. J.",
+    "orcid": "0000-0002-0064-1436"
+   }
+  ]
+ },
+ {
+  "id": "microbia",
+  "nombre": "MicrobIA",
+  "url": "https://fborrasumh.github.io/microbia/",
+  "repo": "https://github.com/fborrasumh/microbia",
+  "doi": "10.5281/zenodo.23669273",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Microbiología",
+  "codigo": "0811BM2UB-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio virtual de microbiología agropecuaria: Gram, medios, recuento, identificación y casos",
+   "en": "Virtual agricultural microbiology lab: Gram stain, media, counts, identification and cases",
+   "pt": "Laboratório virtual de microbiologia agropecuária: Gram, meios, contagem, identificação e casos"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Nataly Tatiana Coronel Montesdeoca",
+    "cita": "Coronel Montesdeoca, N. T.",
+    "orcid": "0009-0008-6478-7339"
+   }
+  ]
+ },
+ {
+  "id": "pastoria",
+  "nombre": "PastorIA",
+  "url": "https://fborrasumh.github.io/pastoria/",
+  "repo": "https://github.com/fborrasumh/pastoria",
+  "doi": "10.5281/zenodo.24093769",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Agroecología Pecuaria",
+  "codigo": "0811BIT1AP6UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Agroecología pecuaria: pastoreo rotacional, compost, silvopastoreo e indicadores de sostenibilidad",
+   "en": "Livestock agroecology: rotational grazing, compost, silvopasture and sustainability indicators",
+   "pt": "Agroecologia pecuária: pastejo rotacionado, compostagem, silvipastoril e indicadores de sustentabilidade"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Hernán Rigoberto Benavides Rosales",
+    "cita": "Benavides Rosales, H. R.",
+    "orcid": "0000-0001-9236-3076"
+   }
+  ]
+ },
+ {
+  "id": "praderia",
+  "nombre": "PraderIA",
+  "url": "https://fborrasumh.github.io/praderia/",
+  "repo": "https://github.com/fborrasumh/praderia",
+  "doi": "10.5281/zenodo.24093238",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Sistemas de Producción de Ganadería en Pastoreo",
+  "codigo": "0811BSPGP7UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Del potrero al hato: aforo, presupuesto forrajero, ensilaje, bienestar y raciones en ganadería de pastoreo",
+   "en": "From paddock to herd: pasture measurement, forage budget, silage, welfare and rations in grazing livestock",
+   "pt": "Do piquete ao rebanho: avaliação de pastagem, orçamento forrageiro, silagem, bem-estar e rações na pecuária a pasto"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Edisson Wladimir Villarreal Vizcaino",
+    "cita": "Villarreal Vizcaino, E. W.",
+    "orcid": "0009-0001-3199-5667"
+   }
+  ]
+ },
+ {
+  "id": "racionia",
+  "nombre": "RacionIA",
+  "url": "https://fborrasumh.github.io/racionia/",
+  "repo": "https://github.com/fborrasumh/racionia",
+  "doi": "10.5281/zenodo.23675296",
+  "uni": "UPEC",
+  "tit": "Carrera de Agropecuaria",
+  "asig": "Nutrición Animal",
+  "codigo": "0811BNA6UP-AJ2025",
+  "ambito": "asignatura",
+  "rama": "Agroalimentaria",
+  "color": "#439040",
+  "galeria": "curada",
+  "desc": {
+   "es": "Laboratorio de nutrición animal: Weende, balance nutricional, formulación de mínimo coste y aforo de potreros",
+   "en": "Animal nutrition lab: Weende analysis, nutrient balance, least-cost formulation and pasture assessment",
+   "pt": "Laboratório de nutrição animal: Weende, balanço nutricional, formulação de custo mínimo e avaliação de pastagens"
+  },
+  "autores": [
+   {
+    "n": "Fernando Borrás Rocher",
+    "cita": "Borrás Rocher, F.",
+    "orcid": "0000-0002-5519-4573"
+   },
+   {
+    "n": "Luis Rodrigo Balarezo-Urresta",
+    "cita": "Rodrigo Balarezo-Urresta, L.",
+    "orcid": "0000-0001-5546-1259"
+   }
+  ]
+ }
+];
+const UNIS = {"UMH": "Universidad Miguel Hernández de Elche (España)", "UPEC": "Universidad Politécnica Estatal del Carchi (Ecuador)", "UNPHU": "Universidad Nacional Pedro Henríquez Ureña (República Dominicana)"};
+/* AprendIA se publica el 22/12/2026: hasta entonces el botón queda desactivado. */
+const APRENDIA_DESDE = '2026-12-22';
+const RAMAS = {"Ciencias de la Salud": {"es": "Ciencias de la Salud", "en": "Health Sciences", "pt": "Ciências da Saúde"}, "Agroalimentaria": {"es": "Agroalimentaria", "en": "Agri-food", "pt": "Agroalimentar"}, "Ciencias": {"es": "Ciencias", "en": "Sciences", "pt": "Ciências"}, "Ciencias Sociales y Jurídicas": {"es": "Ciencias Sociales y Jurídicas", "en": "Social Sciences and Law", "pt": "Ciências Sociais e Jurídicas"}, "Ingeniería y Arquitectura": {"es": "Ingeniería y Arquitectura", "en": "Engineering and Architecture", "pt": "Engenharia e Arquitetura"}};
+const T = {
+  en: {"idioma": "Language", "eyebrow": "UMH · UPEC · UNPHU", "h1": "AI course apps, <em>made with their lecturers<\/em>", "lede": "Each app starts from a real course and is signed by its teaching staff together with its developer. Cases, simulators, spaced practice and an AI tutor that asks before it explains. They run in the browser with nothing to install, and are open and citable.", "p2": "Spanish, English and Portuguese", "p3": "Your data stays in your browser", "p4": "Open source (MIT) with a Zenodo DOI",
+    "apEy": "For teaching staff · AprendIA", "apT": "Learn to use AI <em>the way your students will<\/em>", "apI": "“From prompt to DOI” is the course as we have taught it: four live sessions. AprendIA turns those same materials and videos into an app with a Socratic AI tutor. It does not change what you learn, but how you learn it: the same way your students will learn with the app for your course.", "cA": "Aspect", "cH1s": "How we teach", "cH1": "From prompt to DOI", "cH2s": "How we will teach", "cH2": "AprendIA",
+    "r1": "Format", "r1a": "Four live sessions of 2.5 h, at a set date and time.", "r1b": "Four challenges, at your own pace, whenever you like.", "r2": "Who leads", "r2a": "The speaker explains and the group follows.", "r2b": "You solve; the tutor asks before it explains.", "r3": "The videos", "r3a": "The full recording of each session.", "r3b": "Short clips, each at the step where it is needed.", "r4": "Questions", "r4a": "In the session chat or by email, when possible.", "r4b": "On the spot, with a tutor grounded in the course materials that does not make them up.", "r5": "The AI", "r5a": "It is explained and shown on screen.", "r5b": "You experience it: in the first challenge you compare an open chat with a structured tutor.", "r6": "The outcome", "r6a": "Your app published with a DOI, in session 4.", "r6b": "Your app published with a DOI, in challenge 4 with ForjaIA; the code checks it is complete before it enters the gallery.",
+    "apC": "This is what we propose for your courses: not to replace the class, but to give every student a tutor that makes them think. If you live it first as a student, you will know what to ask of the app for your course.", "apAbrir": "Open AprendIA", "apCurso": "See “From prompt to DOI”", "apFecha": "Available on 22 December 2026",
+    "apps": "Course apps", "buscarL": "Search", "g1t": "Curated gallery", "g1": "Apps co-authored with the teaching staff of each course. They are the ones listed below.", "g2t": "Course gallery", "g2": "Apps built by participants of “From prompt to DOI” and AprendIA in their own GitHub. They join after an automatic check, with the “Made in From prompt to DOI” badge. Coming soon.",
+    "pT": "Portals by degree", "p0": "Some degrees have their own portal, with one app for each course in their curriculum.", "po1": "Master's in Urgent and Emergency Medicine · UMH", "po2": "Master's in Clinical and Surgical Research · UMH", "po3": "Master's in Biotechnology and Bioengineering · UMH", "po4": "Erasmus Mundus Master in Skin Health and Care", "po5": "Universidad Nacional Pedro Henríquez Ureña", "po6t": "AI tools for academia", "po6": "The full catalogue, including research and management",
+    "dzT": "How the AI is used: a structured tutor, not an open chat", "dz0": "The apps apply the design of a randomised trial with Harvard physics students, who learned more, in less time, with a structured AI tutor than in an active-learning class (Kestin et al., 2025). That result has not been tested in these courses. The design works like this:", "dz1": "The tutor takes you through each problem one step at a time, in order, and asks before it explains.", "dz2": "Its answers are anchored to worked solutions written in advance and reviewed by the teaching staff, so it does not have to make them up.", "dz3": "Whatever can be checked (answers, calculations, scales, timings) is checked by the code, not by the AI.", "dz4": "Immediate feedback and your own pace.", "dz5": "Reference: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports<\/i>, 15, 17458. <a href=\"https://doi.org/10.1038/s41598-025-97652-6\" target=\"_blank\" rel=\"noopener\">doi:10.1038/s41598-025-97652-6<\/a>",
+    "i1t": "How do I use them?", "i1": "Open the app and start practising: almost everything works without a key. To switch on the AI tutor, add your own key (OpenAI, Google Gemini or Anthropic Claude); it is stored only in your browser.", "i2t": "Who makes them?", "i2": "The teaching staff of each course provide and review the content; Fernando Borrás Rocher (UMH) develops them. All sign as authors.", "i3t": "How do I cite them?", "i3": "Each app has authors with ORCID and a Zenodo DOI. Use the “How to cite” button on its card.",
+    "footDev": "Developed by", "footAct": "Registry updated on", "footKey": "Your AI key is stored in your browser and is only sent to the AI provider you choose.", "pie": "CampusIA is a teaching-innovation initiative. It is not an official website of any university. Each application is the responsibility of its authors and is distributed under the MIT licence. They are support tools: they do not replace classes or the lecturers’ judgement."},
+  pt: {"idioma": "Idioma", "eyebrow": "UMH · UPEC · UNPHU", "h1": "Apps de unidade curricular com IA, <em>feitas com os seus docentes<\/em>", "lede": "Cada app parte de uma unidade curricular real e é assinada pelos seus docentes, juntamente com quem a desenvolve. Casos, simuladores, prática espaçada e um tutor de IA que pergunta antes de explicar. Funcionam no navegador, sem instalar nada, e são abertas e citáveis.", "p2": "Espanhol, inglês e português", "p3": "Os seus dados ficam no seu navegador", "p4": "Código aberto (MIT) com DOI no Zenodo",
+    "apEy": "Para docentes · AprendIA", "apT": "Aprenda a usar a IA <em>como a usarão os seus estudantes<\/em>", "apI": "«Do prompt ao DOI» é o curso tal como o lecionámos: quatro sessões ao vivo. O AprendIA transforma esses mesmos materiais e vídeos numa app com um tutor de IA socrático. Não muda o que aprende, mas como aprende: tal como os seus estudantes aprenderão com a app da sua unidade curricular.", "cA": "Aspeto", "cH1s": "Como ensinamos", "cH1": "Do prompt ao DOI", "cH2s": "Como ensinaremos", "cH2": "AprendIA",
+    "r1": "Formato", "r1a": "Quatro sessões ao vivo de 2,5 h, com data e hora.", "r1b": "Quatro desafios, ao seu ritmo, quando quiser.", "r2": "Quem conduz", "r2a": "O orador explica e o grupo acompanha.", "r2b": "Você resolve; o tutor pergunta antes de explicar.", "r3": "Os vídeos", "r3a": "A gravação completa de cada sessão.", "r3b": "Vídeos curtos, cada um no passo em que faz falta.", "r4": "As dúvidas", "r4a": "No chat da sessão ou por email, quando possível.", "r4b": "No momento, com um tutor que se apoia nos materiais do curso e não os inventa.", "r5": "A IA", "r5a": "É explicada e mostrada no ecrã.", "r5b": "Vive-a: no primeiro desafio compara um chat aberto com um tutor estruturado.", "r6": "O resultado", "r6a": "A sua app publicada com DOI, na sessão 4.", "r6b": "A sua app publicada com DOI, no desafio 4 com o ForjaIA; o código verifica que está completa antes de entrar na galeria.",
+    "apC": "É o que propomos para as suas unidades curriculares: não substituir a aula, mas dar a cada estudante um tutor que o faça pensar. Se o viver primeiro como estudante, saberá o que pedir à app da sua unidade curricular.", "apAbrir": "Abrir o AprendIA", "apCurso": "Ver «Do prompt ao DOI»", "apFecha": "Disponível a 22 de dezembro de 2026",
+    "apps": "Apps de unidade curricular", "buscarL": "Pesquisar", "g1t": "Galeria curada", "g1": "Apps feitas em coautoria com os docentes de cada unidade curricular. São as que vê abaixo.", "g2t": "Galeria do curso", "g2": "Apps criadas pelos participantes de «Do prompt ao DOI» e do AprendIA no seu próprio GitHub. Entram após uma verificação automática, com o selo «Feita em Do prompt ao DOI». Em breve aqui.",
+    "pT": "Portais por curso", "p0": "Alguns cursos têm o seu próprio portal, com uma app por unidade curricular do seu plano de estudos.", "po1": "Mestrado em Medicina de Urgência e Emergência · UMH", "po2": "Mestrado em Investigação Clínica e Cirúrgica · UMH", "po3": "Mestrado em Biotecnologia e Bioengenharia · UMH", "po4": "Mestrado Erasmus Mundus em Saúde e Cuidado da Pele", "po5": "Universidad Nacional Pedro Henríquez Ureña", "po6t": "Ferramentas de IA para a academia", "po6": "O catálogo completo, também de investigação e gestão",
+    "dzT": "Como a IA é usada: um tutor estruturado, não um chat aberto", "dz0": "As apps aplicam o desenho de um ensaio aleatorizado com estudantes de Física de Harvard, que aprenderam mais e em menos tempo com um tutor de IA estruturado do que numa aula de aprendizagem ativa (Kestin et al., 2025). Esse resultado não foi comprovado nestas unidades curriculares. O desenho consiste nisto:", "dz1": "O tutor acompanha cada problema passo a passo, por ordem, e pergunta antes de explicar.", "dz2": "As respostas apoiam-se em soluções resolvidas, escritas previamente e revistas pelos docentes, por isso não tem de as inventar.", "dz3": "O que se pode verificar (respostas, cálculos, escalas, tempos) é verificado pelo código, não pela IA.", "dz4": "Feedback imediato e o seu próprio ritmo.", "dz5": "Referência: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports<\/i>, 15, 17458. <a href=\"https://doi.org/10.1038/s41598-025-97652-6\" target=\"_blank\" rel=\"noopener\">doi:10.1038/s41598-025-97652-6<\/a>",
+    "i1t": "Como se usam?", "i1": "Abra a app e comece a praticar: quase tudo funciona sem chave. Para ativar o tutor de IA, adicione a sua própria chave (OpenAI, Google Gemini ou Anthropic Claude); fica guardada só no seu navegador.", "i2t": "Quem as faz?", "i2": "Os docentes de cada unidade curricular fornecem e revêem o conteúdo; Fernando Borrás Rocher (UMH) desenvolve-as. Todos assinam como autores.", "i3t": "Como se citam?", "i3": "Cada app tem autores com ORCID e um DOI do Zenodo. Use o botão «Como citar» da sua ficha.",
+    "footDev": "Desenvolvido por", "footAct": "Registo atualizado em", "footKey": "A sua chave de IA fica guardada no seu navegador e só é enviada ao fornecedor de IA que escolher.", "pie": "O CampusIA é uma iniciativa de inovação pedagógica. Não é um site oficial de nenhuma universidade. Cada aplicação é da responsabilidade dos seus autores e distribui-se com licença MIT. São ferramentas de apoio: não substituem as aulas nem o critério dos docentes."}
+};
+const UI = {
+  es: {"abrir": "Abrir la app", "codigoR": "Código", "citar": "Cómo citar", "copiado": "Cita copiada", "vacio": "Ninguna app coincide con la búsqueda.", "autores": "Autores", "todo": "Ver las {n} personas", "ph": "Buscar por app, asignatura, código o profesorado", "todas": "Todas", "apps": "apps", "apps1": "app", "asigC": "Asignatura {c}", "deTit": "App de titulación", "p1": "{n} apps de {u} universidades"},
+  en: {"abrir": "Open the app", "codigoR": "Code", "citar": "How to cite", "copiado": "Citation copied", "vacio": "No app matches your search.", "autores": "Authors", "todo": "Show all {n} people", "ph": "Search by app, course, code or lecturer", "todas": "All", "apps": "apps", "apps1": "app", "asigC": "Course {c}", "deTit": "Degree-wide app", "p1": "{n} apps from {u} universities"},
+  pt: {"abrir": "Abrir a app", "codigoR": "Código", "citar": "Como citar", "copiado": "Citação copiada", "vacio": "Nenhuma app corresponde à pesquisa.", "autores": "Autores", "todo": "Ver as {n} pessoas", "ph": "Pesquisar por app, unidade curricular, código ou docente", "todas": "Todas", "apps": "apps", "apps1": "app", "asigC": "Unidade curricular {c}", "deTit": "App de curso", "p1": "{n} apps de {u} universidades"}
+};
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+let L = (new URLSearchParams(location.search).get('lang')) || (() => { try { return localStorage.getItem('campusia_hub_lang'); } catch { return null; } })() || 'es'; if (!['es', 'en', 'pt'].includes(L)) L = 'es';
+let U = 'todas';
+const tx = k => UI[L][k];
+const ORIG = {}; document.querySelectorAll('[data-t]').forEach(el => ORIG[el.dataset.t] = el.innerHTML);
+function cita(a) {
+  const xs = a.autores.map(x => x.cita), y = L === 'es' ? ' y ' : L === 'pt' ? ' e ' : ' & ';
+  const au = xs.length > 1 ? xs.slice(0, -1).join(', ') + y + xs[xs.length - 1] : xs[0];
+  return `${au}. ${a.nombre} [Software]. ${a.doi ? 'https://doi.org/' + a.doi : a.repo}`;
+}
+const n = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function persona(x) { return `<li><b>${esc(x.n)}</b>${x.orcid ? ` · <a href="https://orcid.org/${esc(x.orcid)}" target="_blank" rel="noopener">ORCID ${esc(x.orcid)}</a>` : ''}</li>`; }
+function personas(xs) {
+  if (xs.length <= 6) return xs.map(persona).join('');
+  return xs.slice(0, 3).map(persona).join('') + `<li><details><summary>${esc(tx('todo').replace('{n}', xs.length))}</summary><ul>${xs.slice(3).map(persona).join('')}</ul></details></li>`;
+}
+function tarjeta(a) {
+  const sub = a.ambito === 'asignatura' ? `${a.asig}${a.codigo ? ' · ' + tx('asigC').replace('{c}', a.codigo) : ''}` : tx('deTit');
+  return `<article class="app"><div class="app-h"><span class="app-ico" style="--c:${a.color}"><svg class="i"><use href="#i-target"/></svg></span><div><h3>${esc(a.nombre)}</h3><p class="asig">${esc(sub)}</p></div></div>
+    <p class="tit">${esc(a.tit)}</p>
+    <div class="chips"><span class="chip" title="${esc(UNIS[a.uni] || '')}">${esc(a.uni)}</span><span class="chip">${esc(RAMAS[a.rama][L])}</span><span class="chip ok">es · en · pt</span></div>
+    ${a.desc[L] ? `<p class="desc">${esc(a.desc[L])}</p>` : ''}
+    <p class="autores-t">${esc(tx('autores'))}</p>
+    <ul class="autores">${personas(a.autores)}</ul>
+    ${a.doi ? `<p class="doi">DOI <a href="https://doi.org/${esc(a.doi)}" target="_blank" rel="noopener">${esc(a.doi)}</a> · MIT</p>` : ''}
+    <div class="acciones"><a class="btn pri" href="${esc(a.url)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>${esc(tx('abrir'))}</a><a class="btn" href="${esc(a.repo)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>${esc(tx('codigoR'))}</a><button class="btn" type="button" data-cita="${esc(a.id)}"><svg class="i"><use href="#i-copy"/></svg>${esc(tx('citar'))}</button></div></article>`;
+}
+function aprendia() {
+  const listo = new Date().toISOString().slice(0, 10) >= APRENDIA_DESDE;
+  const b = $('apBtn');
+  if (listo) { b.removeAttribute('aria-disabled'); b.removeAttribute('tabindex'); $('apFecha').hidden = true; }
+  else { b.setAttribute('aria-disabled', 'true'); b.setAttribute('tabindex', '-1'); }
+}
+function pinta() {
+  document.documentElement.lang = L; $('lang').value = L;
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; const v = L === 'es' ? ORIG[k] : T[L][k]; if (v !== undefined) el.innerHTML = el.hasAttribute('data-html') || L === 'es' ? v : esc(v); });
+  const cH1 = L === 'es' ? 'Del prompt al DOI' : T[L].cH1, cH2 = L === 'es' ? 'AprendIA' : T[L].cH2;
+  document.querySelectorAll('.cmp td').forEach((td, i) => { td.dataset.col = i % 2 ? cH2 : cH1; });
+  $('p1').textContent = tx('p1').replace('{n}', APPS.length).replace('{u}', Object.keys(UNIS).length);
+  $('q').placeholder = tx('ph');
+  document.querySelectorAll('.clave[data-lang]').forEach(sec => { sec.hidden = sec.dataset.lang !== L; });
+  $('filtros').innerHTML = ['todas'].concat(Object.keys(UNIS)).map(u => `<button type="button" data-u="${u}" aria-pressed="${U === u}"${u !== 'todas' ? ` title="${esc(UNIS[u])}"` : ''}>${esc(u === 'todas' ? tx('todas') : u)} <small>(${u === 'todas' ? APPS.length : APPS.filter(a => a.uni === u).length})</small></button>`).join('');
+  const q = n($('q').value.trim());
+  const vis = APPS.filter(a => (U === 'todas' || a.uni === U) && (!q || n([a.nombre, a.asig, a.codigo, a.tit, a.uni, RAMAS[a.rama][L], a.desc[L], a.autores.map(x => x.n).join(' ')].join(' ')).includes(q)));
+  $('lista').innerHTML = vis.length ? Object.keys(RAMAS).map(r => { const xs = vis.filter(a => a.rama === r).sort((x, y) => x.nombre.localeCompare(y.nombre, 'es')); if (!xs.length) return '';
+      return `<div class="grupo"><h3>${esc(RAMAS[r][L])}</h3><span>${xs.length} ${esc(tx(xs.length === 1 ? 'apps1' : 'apps'))}</span></div><div class="grid">${xs.map(tarjeta).join('')}</div>`; }).join('')
+    : `<p class="vacio">${esc(tx('vacio'))}</p>`;
+}
+$('lang').onchange = e => { L = e.target.value; try { localStorage.setItem('campusia_hub_lang', L); } catch {} pinta(); };
+$('q').oninput = pinta;
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-u]'); if (f) { U = f.dataset.u; pinta(); const b = document.querySelector(`[data-u="${U}"]`); if (b) b.focus(); return; }
+  const b = e.target.closest('[data-cita]'); if (!b) return; const a = APPS.find(x => x.id === b.dataset.cita), c = cita(a);
+  try { await navigator.clipboard.writeText(c); toast(tx('copiado') + ': ' + c); } catch { prompt(tx('citar'), c); } });
+let _t; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(_t); _t = setTimeout(() => t.classList.remove('on'), 5000); }
+document.querySelectorAll(".clave").forEach(sec => {
+  sec.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+    sec.querySelectorAll("[data-tab]").forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
+    sec.querySelectorAll("[data-panel]").forEach(pn => { pn.hidden = pn.dataset.panel !== b.dataset.tab; });
+  }));
+  sec.querySelectorAll("button[data-prov]").forEach(b => b.addEventListener("click", () => {
+    sec.querySelectorAll("button[data-prov]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    sec.querySelectorAll(".escalera").forEach(e => { e.hidden = e.dataset.prov !== b.dataset.prov; });
+  }));
+});
+aprendia(); pinta();
+</script>
+</body></html>

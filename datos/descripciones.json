@@ -1,0 +1,464 @@
+{
+ "fisicoquimia": {
+  "es": "Sistema de aprendizaje adaptativo de Propiedades fisicoquímicas de alimentos (1536)",
+  "en": "Adaptive learning system for Physicochemical Properties of Foods (1536)",
+  "pt": "Sistema de aprendizagem adaptativa de Propriedades físico-químicas de alimentos (1536)"
+ },
+ "funcionalia": {
+  "es": "Sistema de aprendizaje adaptativo de Alimentos Funcionales (UMH 1548)",
+  "en": "Adaptive learning system for Functional Foods (UMH 1548)",
+  "pt": "Sistema de aprendizagem adaptativa de Alimentos Funcionais (UMH 1548)"
+ },
+ "frutalia": {
+  "es": "Portainjerto y plantación frutal",
+  "en": "Fruit rootstock and orchard planning",
+  "pt": "Porta-enxerto e plantio de frutíferas"
+ },
+ "calidadia": {
+  "es": "Práctica adaptativa, simulacro, casos calculados y laboratorio APPCC de Gestión de la Calidad y la Seguridad Agroalimentaria (UMH 3490)",
+  "en": "Adaptive practice, mock exam, computed cases and HACCP lab for Food Quality and Safety Management (UMH 3490)",
+  "pt": "Prática adaptativa, simulado, casos calculados e laboratório APPCC de Gestão da Qualidade e da Segurança Agroalimentar (UMH 3490)"
+ },
+ "mejoria": {
+  "es": "Biotecnología y Mejora Vegetal (3486)",
+  "en": "Plant Biotechnology and Breeding (3486)"
+ },
+ "vinia": {
+  "es": "Vinos del Mundo (3194)",
+  "en": "Wines of the World (3194)",
+  "pt": "Vinhos do Mundo (3194)"
+ },
+ "agroindustria": {
+  "es": "Práctica adaptativa, simulacro, problemas de proyecto y laboratorio APPCC de Proyectos de Industrias Agroalimentarias (UMH 2778)",
+  "en": "Adaptive practice, mock exam, design problems and HACCP lab for Food Industry Projects (UMH 2778)",
+  "pt": "Prática adaptativa, simulado, problemas de projeto e laboratório APPCC de Projetos de Indústrias Agroalimentares (UMH 2778)"
+ },
+ "enlacia": {
+  "es": "Examen oral de proyectos GLM",
+  "en": "Oral exam on GLM projects",
+  "pt": "Exame oral de projetos GLM"
+ },
+ "ingenia": {
+  "es": "Ingeniería genética práctica: restrictasas, PCR, clonación, hibridación, secuenciación y expresión génica",
+  "en": "Hands-on genetic engineering: restriction enzymes, PCR, cloning, hybridisation, sequencing and gene expression",
+  "pt": "Engenharia genética prática: enzimas de restrição, PCR, clonagem, hibridização, sequenciamento e expressão gênica"
+ },
+ "proteia": {
+  "es": "Aprendizaje activo de estructura y función de las proteínas",
+  "en": "Active learning of protein structure and function",
+  "pt": "Aprendizagem ativa de estrutura e função das proteínas"
+ },
+ "proteomia": {
+  "es": "Proteómica práctica: gel 2D, espectrometría de masas, identificación, PTM, interactoma, metabolómica y biomarcadores",
+  "en": "Hands-on proteomics: 2D gels, mass spectrometry, identification, PTMs, interactome, metabolomics and biomarkers",
+  "pt": "Proteômica prática: gel 2D, espectrometria de massas, identificação, PTM, interactoma, metabolômica e biomarcadores"
+ },
+ "virologia": {
+  "es": "Aprendizaje activo de Virología",
+  "en": "Active learning of Virology",
+  "pt": "Aprendizagem ativa de Virologia"
+ },
+ "externalia": {
+  "es": "Laboratorio de Economía y Política Ambiental (UMH 1578)",
+  "en": "Environmental Economics and Policy lab (UMH 1578)",
+  "pt": "Laboratório de Economia e Política Ambiental (UMH 1578)"
+ },
+ "herbaria": {
+  "es": "Identifica plantas con la clave dicotómica razonando cada decisión, con un tutor que pregunta y no responde",
+  "en": "Identify plants with a dichotomous key by reasoning every decision, with a tutor that asks rather than answers",
+  "pt": "Identifique plantas com a chave dicotômica justificando cada decisão, com um tutor que pergunta e não responde"
+ },
+ "phytodiagnostix": {
+  "es": "Reconoce tejidos vegetales y deficiencias foliares con fotos de licencia libre",
+  "en": "Recognise plant tissues and leaf deficiencies with freely licensed photos",
+  "pt": "Reconheça tecidos vegetais e deficiências foliares com fotos de licença livre"
+ },
+ "simuplanta": {
+  "es": "Simulador de respuestas fisiológicas en cultivos",
+  "en": "Crop physiological response simulator",
+  "pt": "Simulador de respostas fisiológicas em culturas agrícolas"
+ },
+ "umh3615": {
+  "es": "Ocho laboratorios con un proyecto ficticio (HidroPep), práctica de comunicación y editor de propuestas para Actividad investigadora y su financiación. Máster Universitario en Biotecnología y Bioingeniería de la UMH.",
+  "en": "",
+  "pt": ""
+ },
+ "optimizia": {
+  "es": "Optimización avanzada · práctica adaptativa, laboratorio y OR-Tools",
+  "en": "Advanced optimisation · adaptive practice, laboratory and OR-Tools",
+  "pt": "Otimização avançada · prática adaptativa, laboratório e OR-Tools"
+ },
+ "casoia": {
+  "es": "Feedback formativo de supuestos prácticos de contabilidad",
+  "en": "Formative feedback on accounting case studies",
+  "pt": "Feedback formativo de exercícios práticos de contabilidade"
+ },
+ "culturia": {
+  "es": "Publicidad internacional adaptada a cada cultura con el modelo de Hofstede",
+  "en": "International advertising adapted to each culture with the Hofstede model",
+  "pt": "Publicidade internacional adaptada a cada cultura com o modelo de Hofstede"
+ },
+ "internacional": {
+  "es": "Sistema de aprendizaje de Economía Internacional (UMH 2169)",
+  "en": "Learning system for International Economics (UMH 2169)"
+ },
+ "internacionalia": {
+  "es": "Diagnóstico exploratorio de internacionalización acelerada frente a secuencial, con simulación y casos docentes",
+  "en": "Exploratory diagnosis of accelerated vs. sequential internationalisation, with simulation and teaching cases",
+  "pt": "Diagnóstico exploratório de internacionalização acelerada versus sequencial, com simulação e casos didáticos"
+ },
+ "audiencia": {
+  "es": "Prácticas de estadística de audiencias con datos propios (Comunicación Audiovisual, UMH 3571)",
+  "en": "Audience statistics practicals with your own data (Audiovisual Communication, UMH 3571)",
+  "pt": "Práticas de estatística de audiências com dados próprios (Comunicação Audiovisual, UMH 3571)"
+ },
+ "administrativia": {
+  "es": "Sistema de aprendizaje de Derecho Administrativo I con la norma del BOE verificada",
+  "en": "Learning system for Spanish Administrative Law I with verified BOE legislation",
+  "pt": "Sistema de aprendizagem de Direito Administrativo I com a norma do BOE verificada"
+ },
+ "curia": {
+  "es": "Historia del Derecho con IA: consulta jurídica por voz, laboratorios y dossier de fuentes",
+  "en": "Legal History with AI: voice legal consultation, labs and source dossier",
+  "pt": "História do Direito com IA: consulta jurídica por voz, laboratórios e dossiê de fontes"
+ },
+ "iushistoria": {
+  "es": "Sistema de aprendizaje de Historia del Derecho (1193)",
+  "en": "Learning system for Legal History (1193)",
+  "pt": "Sistema de aprendizagem de História do Direito (1193)"
+ },
+ "mercantia": {
+  "es": "Sistema de aprendizaje de Derecho del Mercado y Concursal (1427)",
+  "en": "Learning system for Market and Insolvency Law (1427)",
+  "pt": "Sistema de aprendizagem de Direito do Mercado e Falimentar (1427)"
+ },
+ "tributia": {
+  "es": "Despacho fiscal simulado para Asesoramiento y Práctica Tributaria (1453)",
+  "en": "Simulated tax office for Tax Advisory Practice (1453)",
+  "pt": "Escritório fiscal simulado para Assessoria e Prática Tributária (1453)"
+ },
+ "originalia": {
+  "es": "Propiedad intelectual y moda: asignatura adaptativa impulsada por IA",
+  "en": "Intellectual property and fashion: an adaptive AI-powered course",
+  "pt": "Propriedade intelectual e moda: unidade curricular adaptativa impulsionada por IA"
+ },
+ "statperiodismo": {
+  "es": "Estadística con Python para periodistas (UMH 1200)",
+  "en": "Statistics with Python for journalists (UMH 1200)",
+  "pt": "Estatística com Python para jornalistas (UMH 1200)"
+ },
+ "consultoria": {
+  "es": "Feedback estratégico para prácticas de periodismo y comunicación, sin notas",
+  "en": "Strategic, grade-free feedback on journalism and audiovisual communication assignments",
+  "pt": "Feedback estratégico para atividades práticas de jornalismo e comunicação, sem notas"
+ },
+ "ciberdelincuencia": {
+  "es": "Práctica adaptativa, simulacro y caso práctico de Cibercrimen y Ciberseguridad (UMH 8059)",
+  "en": "Adaptive practice, mock exam and case study for Cybercrime and Cybersecurity (UMH 8059)",
+  "pt": "Prática adaptativa, simulado e caso prático de Cibercrime e Cibersegurança (UMH 8059)"
+ },
+ "finanzia": {
+  "es": "Sistema de aprendizaje de Dirección Económica-Financiera (MBA, UMH 3216)",
+  "en": "Learning system for Financial and Economic Management (MBA, UMH 3216)",
+  "pt": "Sistema de aprendizagem de Direção Econômico-Financeira (MBA, UMH 3216)"
+ },
+ "controlmotoria": {
+  "es": "Laboratorio y práctica adaptativa de Control Motor (UMH 949)",
+  "en": "Motor Control lab and adaptive practice (UMH 949)",
+  "pt": "Laboratório e prática adaptativa de Controle Motor (UMH 949)"
+ },
+ "paradeportia": {
+  "es": "Sistema de aprendizaje de Actividad Física y Deportes Adaptados (CAFD, UMH 1618)",
+  "en": "Learning system for Adapted Physical Activity and Sport (Sport Sciences, UMH 1618)",
+  "pt": "Sistema de aprendizagem de Atividade Física e Esportes Adaptados (Ciências do Esporte, UMH 1618)"
+ },
+ "planificaia": {
+  "es": "Tu temporada de entrenamiento, con un tutor que pregunta pero no escribe por ti",
+  "en": "Your training season, with a tutor that asks but does not write for you",
+  "pt": "Sua temporada de treinamento, com um tutor que pergunta mas não escreve por você"
+ },
+ "planificaia-docente": {
+  "es": "Evalúa temporadas de entrenamiento por rúbrica: la IA propone, tú decides",
+  "en": "Grade training seasons against a rubric: AI proposes, you decide",
+  "pt": "Avalie temporadas de treinamento por rubrica: a IA propõe, você decide"
+ },
+ "cromatia": {
+  "es": "Simulador de HPLC",
+  "en": "HPLC simulator",
+  "pt": "Simulador de HPLC"
+ },
+ "disolvia": {
+  "es": "Misiones de disoluciones y fisicoquímica que se adaptan a tus fallos",
+  "en": "Solutions and physical-chemistry missions that adapt to your mistakes",
+  "pt": "Missões de soluções e físico-química que se adaptam aos seus erros"
+ },
+ "farmacoforia": {
+  "es": "Química Farmacéutica I · Grado en Farmacia",
+  "en": "Medicinal Chemistry I · Degree in Pharmacy",
+  "pt": "Química Farmacêutica I · Graduação em Farmácia"
+ },
+ "galenia": {
+  "es": "Galénica II: estabilidad, sistemas dispersos, GMP y envasado",
+  "en": "Pharmaceutics II: stability, disperse systems, GMP and packaging",
+  "pt": "Galênica II: estabilidade, sistemas dispersos, BPF e embalagem"
+ },
+ "inorganicia": {
+  "es": "Química General e Inorgánica (Farmacia)",
+  "en": "General and Inorganic Chemistry (Pharmacy)"
+ },
+ "laboratoria": {
+  "es": "Prepara tus prácticas de laboratorio de química antes de entrar",
+  "en": "Prepare your chemistry lab sessions before you go in",
+  "pt": "Prepare suas aulas práticas de laboratório de química antes de entrar"
+ },
+ "biopyia": {
+  "es": "Bioestadística con Python",
+  "en": "Biostatistics with Python",
+  "pt": "Bioestatística com Python"
+ },
+ "familia": {
+  "es": "Sistema de aprendizaje de Medicina Familiar y Comunitaria: práctica adaptativa, pacientes simulados por voz y simulacros",
+  "en": "Learning system for Family and Community Medicine: adaptive practice, voice-based simulated patients and mock exams",
+  "pt": "Sistema de aprendizagem de Medicina de Família e Comunidade: prática adaptativa, pacientes simulados por voz e simulados"
+ },
+ "inmunia": {
+  "es": "Inmunología y Alergología",
+  "en": "Immunology and Allergology"
+ },
+ "itineraria": {
+  "es": "Seminarios de Historia de la Medicina con pacientes simulados",
+  "en": "History of Medicine seminars with simulated patients",
+  "pt": "Seminários de História da Medicina com pacientes simulados"
+ },
+ "metabolia": {
+  "es": "Bioquímica II: metabolismo y nutrición con problemas calculados, test tipo examen y tutor con IA",
+  "en": "Biochemistry II: metabolism and nutrition with computed problems, exam-style tests and an AI tutor",
+  "pt": "Bioquímica II: metabolismo e nutrição com problemas calculados, testes no estilo da prova e tutor com IA"
+ },
+ "moleculia": {
+  "es": "Bioquímica I: problemas calculados, test tipo examen y tutor con IA",
+  "en": "Biochemistry I: computed problems, exam-style tests and an AI tutor",
+  "pt": "Bioquímica I: problemas calculados, testes no estilo da prova e tutor com IA"
+ },
+ "nefria": {
+  "es": "Medicina · Nefrología y Urología",
+  "en": "Medicine · Nephrology and Urology",
+  "pt": "Medicina · Nefrologia e Urologia"
+ },
+ "preventia": {
+  "es": "Medicina Preventiva y Salud Pública",
+  "en": "Preventive Medicine and Public Health"
+ },
+ "psicomedia": {
+  "es": "Psicología · Grado en Medicina",
+  "en": "Psychology · Degree in Medicine",
+  "pt": "Psicologia · Graduação em Medicina"
+ },
+ "pymedia": {
+  "es": "Python con casos clínicos",
+  "en": "Python with clinical cases",
+  "pt": "Python com casos clínicos"
+ },
+ "sindromia": {
+  "es": "Patología General (1931) · Medicina UMH",
+  "en": "General Pathology (1931) · Medicine UMH"
+ },
+ "psicohistoria": {
+  "es": "Laboratorio y debates de Historia de la Psicología (Psicología, UMH 942)",
+  "en": "History of Psychology laboratory and debates (Psychology, UMH 942)",
+  "pt": "Laboratório e debates de História da Psicologia (Psicologia, UMH 942)"
+ },
+ "salubria": {
+  "es": "Salud Pública · Terapia Ocupacional",
+  "en": "Public Health · Occupational Therapy"
+ },
+ "umh8694": {
+  "es": "Laboratorios interactivos de anatomía y fisiología de la piel: corte explorable, microscopio virtual, simuladores de barrera, termorregulación, tacto, sol y vitamina D, piel y edad, y misión de regeneración; retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+  "en": "",
+  "pt": ""
+ },
+ "umh8696": {
+  "es": "Laboratorios interactivos de estadística, análisis de datos y epidemiología: describir datos, pruebas diagnósticas, muestreo, inferencia, potencia, comparaciones múltiples, metanálisis y medidas epidemiológicas, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+  "en": "",
+  "pt": ""
+ },
+ "umh8708": {
+  "es": "Laboratorios interactivos de desarrollo de productos para el cuidado de la piel: ensayos de alto rendimiento, embudo de cribado, dosis–respuesta, bibliotecas combinatorias, vehiculización, patentabilidad, reposicionamiento y precio, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+  "en": "",
+  "pt": ""
+ },
+ "umh8709": {
+  "es": "Laboratorios interactivos de técnicas analíticas de productos e ingredientes cosméticos: calibración y límites, espectroscopía UV-Vis, cromatografía, reología, trazas y conformidad, preparación de muestra y efecto matriz, control de calidad y mapa normativo, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+  "en": "",
+  "pt": ""
+ },
+ "umh8710": {
+  "es": "Laboratorios interactivos de modelos de piel in vitro para ensayo y evaluación: diseño del ensayo y estadística, capacidad antioxidante, ensayos enzimáticos, cultivo celular, viabilidad y citotoxicidad, predicción in silico, neurocosmética y biología molecular, con datos simulados, código en R, retos calculados por código, ruta adaptativa y tutor de IA estructurado. Máster Erasmus Mundus EMOTION.",
+  "en": "",
+  "pt": ""
+ },
+ "posologia": {
+  "es": "Laboratorio de pacientes virtuales de farmacocinética poblacional (Máster, UMH 8780)",
+  "en": "Virtual patient lab for population pharmacokinetics (Master’s, UMH 8780)",
+  "pt": "Laboratório de pacientes virtuais de farmacocinética populacional (Mestrado, UMH 8780)"
+ },
+ "umh617": {
+  "es": "Ocho laboratorios, práctica de datos con sintaxis de SPSS y Python, editor de protocolo y simulacro de examen para Metodología de investigación I. Máster Universitario en Investigación Clínica y Quirúrgica de la UMH.",
+  "en": "",
+  "pt": ""
+ },
+ "umh3645": {
+  "es": "Ocho laboratorios interactivos y un simulacro de examen: urgencia y emergencia, cadena de supervivencia, triaje, transporte sanitario, calidad, lectura crítica, bioética y seguridad del paciente. Máster en Medicina de Urgencias-Emergencias de la UMH.",
+  "en": "",
+  "pt": ""
+ },
+ "anamnesia": {
+  "es": "Primera visita en medicina estética",
+  "en": "First visit in aesthetic medicine",
+  "pt": "Primeira consulta em medicina estética"
+ },
+ "consentia": {
+  "es": "Consentimiento informado en medicina estética",
+  "en": "Informed consent in aesthetic medicine",
+  "pt": "Consentimento informado em medicina estética"
+ },
+ "cumplia": {
+  "es": "Cumplimiento legal de la consulta",
+  "en": "Clinic legal compliance",
+  "pt": "Conformidade legal do consultório"
+ },
+ "dermatoscopia": {
+  "es": "Dermatoscopia antes de tratar",
+  "en": "Dermoscopy before treating",
+  "pt": "Dermatoscopia antes de tratar"
+ },
+ "esteticia": {
+  "es": "Medicina Estética",
+  "en": "Aesthetic Medicine",
+  "pt": "Medicina Estética"
+ },
+ "labia": {
+  "es": "Complejidad labial (LCC) y técnica por grado",
+  "en": "Lip complexity (LCC) and technique per grade"
+ },
+ "pautia": {
+  "es": "Registro del procedimiento en medicina estética",
+  "en": "Procedure record in aesthetic medicine",
+  "pt": "Registro do procedimento em medicina estética"
+ },
+ "seguimia": {
+  "es": "Seguimiento en medicina estética",
+  "en": "Follow-up in aesthetic medicine",
+  "pt": "Acompanhamento em medicina estética"
+ },
+ "urgencia": {
+  "es": "Urgencias en medicina estética",
+  "en": "Emergencies in aesthetic medicine",
+  "pt": "Urgências em medicina estética"
+ },
+ "valoria": {
+  "es": "Valoración facial y plan por fases",
+  "en": "Facial assessment and phased plan",
+  "pt": "Avaliação facial e plano por fases"
+ },
+ "optimia": {
+  "es": "Investigación Operativa",
+  "en": "Operations Research",
+  "pt": "Pesquisa Operacional"
+ },
+ "isomorfia": {
+  "es": "Enunciados isomorfos y validación GRAFCET",
+  "en": "Isomorphic problem statements and GRAFCET validation",
+  "pt": "Enunciados isomorfos e validação GRAFCET"
+ },
+ "circuitia": {
+  "es": "Problemas de circuitos con esquema y solución calculada: un ejercicio distinto para cada estudiante",
+  "en": "Circuit problems with schematic and computed solution: a different exercise for every student",
+  "pt": "Problemas de circuitos com esquema e solução calculada: um exercício diferente para cada estudante"
+ },
+ "normativia": {
+  "es": "Normativa aplicable a instalaciones de baja tensión, con fuentes trazadas",
+  "en": "Regulations applicable to low-voltage installations, with traced sources",
+  "pt": "Normas aplicáveis a instalações de baixa tensão, com fontes rastreadas"
+ },
+ "odo105": {
+  "es": "Tutor de IA estructurado para ODO-105 Principios de Odontología (Doctor en Odontología, UNPHU), basado en el diseño de Kestin et al. (2025).",
+  "en": "",
+  "pt": ""
+ },
+ "mat330": {
+  "es": "Tutor de IA estructurado de Estadística para Ingenieros",
+  "en": "",
+  "pt": ""
+ },
+ "agroprecisionia": {
+  "es": "Laboratorio autónomo de agricultura de precisión",
+  "en": "Self-study lab for precision agriculture",
+  "pt": "Laboratório autônomo de agricultura de precisão"
+ },
+ "atmosferia": {
+  "es": "Meteorología, climatología y agrometeorología con mapas, gráficos interactivos y problemas individualizados",
+  "en": "Meteorology, climatology and agrometeorology with maps, interactive charts and individual problems",
+  "pt": "Meteorologia, climatologia e agrometeorologia com mapas, gráficos interativos e problemas individualizados"
+ },
+ "chakria": {
+  "es": "Agroecología: validar prácticas y productos ancestrales",
+  "en": "Agroecology: validating ancestral practices and products",
+  "pt": "Agroecologia: validar práticas e produtos ancestrais"
+ },
+ "clorofilia": {
+  "es": "Fisiología vegetal con problemas individualizados, simuladores y portafolio de campo",
+  "en": "Plant physiology with individual problems, simulators and a field portfolio",
+  "pt": "Fisiologia vegetal com problemas individualizados, simuladores e portfólio de campo"
+ },
+ "cosechia": {
+  "es": "Del semillero a la cosecha: planificación de cultivos de ciclo corto",
+  "en": "From seedbed to harvest: planning short-cycle crops",
+  "pt": "Da sementeira à colheita: planejamento de culturas de ciclo curto"
+ },
+ "crianzia": {
+  "es": "Del corral al estanque: planificación de granjas de especies menores y acuícolas",
+  "en": "From pen to pond: planning small livestock and aquaculture farms",
+  "pt": "Do curral ao tanque: planejamento de criações de pequenas espécies e aquícolas"
+ },
+ "fertilia": {
+  "es": "Nutrición vegetal con problemas individualizados, diagnóstico de suelo y foliar y plan de fertilización",
+  "en": "Plant nutrition with individual problems, soil and leaf diagnosis and a fertilization plan",
+  "pt": "Nutrição vegetal com problemas individualizados, diagnóstico de solo e foliar e plano de adubação"
+ },
+ "fitopatia": {
+  "es": "Fitopatología: diagnóstico, patometría, epidemiología y manejo integrado de enfermedades",
+  "en": "Plant pathology: diagnosis, disease assessment, epidemiology and integrated disease management",
+  "pt": "Fitopatologia: diagnóstico, patometria, epidemiologia e manejo integrado de doenças"
+ },
+ "homeostasia": {
+  "es": "Laboratorio de Fisiología Animal con simuladores, casos y tutor de IA",
+  "en": "Animal Physiology lab with simulators, cases and an AI tutor",
+  "pt": "Laboratório de Fisiologia Animal com simuladores, casos e tutor de IA"
+ },
+ "inferencia": {
+  "es": "Laboratorio de estadística inferencial y diseño experimental agropecuario",
+  "en": "Inferential statistics and agricultural experimental design lab",
+  "pt": "Laboratório de estatística inferencial e delineamento experimental agropecuário"
+ },
+ "microbia": {
+  "es": "Laboratorio virtual de microbiología agropecuaria: Gram, medios, recuento, identificación y casos",
+  "en": "Virtual agricultural microbiology lab: Gram stain, media, counts, identification and cases",
+  "pt": "Laboratório virtual de microbiologia agropecuária: Gram, meios, contagem, identificação e casos"
+ },
+ "pastoria": {
+  "es": "Agroecología pecuaria: pastoreo rotacional, compost, silvopastoreo e indicadores de sostenibilidad",
+  "en": "Livestock agroecology: rotational grazing, compost, silvopasture and sustainability indicators",
+  "pt": "Agroecologia pecuária: pastejo rotacionado, compostagem, silvipastoril e indicadores de sustentabilidade"
+ },
+ "praderia": {
+  "es": "Del potrero al hato: aforo, presupuesto forrajero, ensilaje, bienestar y raciones en ganadería de pastoreo",
+  "en": "From paddock to herd: pasture measurement, forage budget, silage, welfare and rations in grazing livestock",
+  "pt": "Do piquete ao rebanho: avaliação de pastagem, orçamento forrageiro, silagem, bem-estar e rações na pecuária a pasto"
+ },
+ "racionia": {
+  "es": "Laboratorio de nutrición animal: Weende, balance nutricional, formulación de mínimo coste y aforo de potreros",
+  "en": "Animal nutrition lab: Weende analysis, nutrient balance, least-cost formulation and pasture assessment",
+  "pt": "Laboratório de nutrição animal: Weende, balanço nutricional, formulação de custo mínimo e avaliação de pastagens"
+ }
+}

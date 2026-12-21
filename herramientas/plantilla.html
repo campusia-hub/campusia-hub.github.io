@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F2237">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="CampusIA: apps de aprendizaje con IA para asignaturas de la UMH, la UPEC y la UNPHU, hechas con su profesorado. En el navegador, de código abierto y citables con DOI. Y AprendIA: aprende a usarlas como las usarán tus estudiantes.">
+<title>CampusIA · Apps de asignatura con IA, hechas con el profesorado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+{{CSS}}
+/* ── CampusIA hub: la paleta base (azul tinta y verde) ── */
+.logo-m{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--verde);color:#fff;font:800 17px var(--display)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.filtros button{font:600 13.5px var(--texto);border:1.5px solid var(--linea);background:#fff;color:var(--acero);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}.filtros button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.grupo{margin:26px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.grupo h3{margin:0;font:800 20px var(--display)}.grupo span{color:var(--gris);font-size:14px}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.autores summary{cursor:pointer;font-weight:600;color:var(--verde-osc);padding:6px 0}.autores details ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}.autores a{white-space:nowrap}.autores-t{margin:0 0 -6px;font:600 12.5px var(--texto);color:var(--acero)}
+.app .tit{margin:0;font-size:13.5px;color:var(--gris)}
+.diseno{margin:34px 0 0;background:#fff;border:1px solid var(--linea-2);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sombra)}.diseno h2{margin:0 0 8px;font:800 22px var(--display)}.diseno ol{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px;color:#24384F}.diseno p{margin:8px 0 0;font-size:14.5px;color:#24384F}.diseno a{color:var(--verde-osc)}
+.aviso{margin-top:6px}
+/* AprendIA frente a «Del prompt al DOI» */
+.aprende{margin:30px 0 0;background:#fff;border:1px solid var(--linea-2);border-radius:24px;padding:28px 28px 24px;box-shadow:var(--sombra)}
+.aprende .eyebrow{color:var(--verde-osc)}.aprende h2{margin:0;font:800 clamp(26px,3.6vw,36px)/1.1 var(--display);letter-spacing:-.01em;max-width:26ch}.aprende h2 em{font-style:normal;color:var(--verde-osc)}
+.aprende .intro{margin:12px 0 0;max-width:70ch;font-size:16.5px;color:#24384F}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin:22px 0 0;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea-2)}
+.cmp thead th{font:700 15px var(--display);border-bottom:2px solid var(--linea)}
+.cmp thead th small{display:block;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:3px}
+.cmp tbody th{font:600 13.5px var(--texto);color:var(--acero);width:17%}
+.cmp td.nuevo,.cmp th.nuevo{background:var(--forjado-suave)}.cmp thead th.nuevo{border-radius:12px 12px 0 0}
+.cmp td{color:#24384F}
+.aprende .cierre{margin:18px 0 0;padding:14px 16px;border-left:5px solid var(--verde);background:var(--papel);border-radius:0 12px 12px 0;font-size:15.5px;color:var(--tinta)}
+.aprende .acciones{margin-top:18px}.aprende .fecha{font:600 12.5px var(--mono);color:var(--gris);align-self:center}
+@media(max-width:700px){.cmp thead{display:none}.cmp tr{display:grid;margin-bottom:12px}.cmp tbody th{width:auto;border:0;padding-bottom:2px}.cmp td{border:0;padding:6px 14px}.cmp td::before{content:attr(data-col);display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}}
+.portales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0 0}
+.portales a{display:block;background:#fff;border:1px solid var(--linea-2);border-radius:14px;padding:14px 16px;text-decoration:none;box-shadow:var(--sombra)}.portales a:hover{border-color:var(--acero)}.portales b{display:block;font:700 16px var(--display)}.portales span{font-size:13.5px;color:var(--gris)}
+.galerias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 20px}.galerias div{background:#fff;border:1px solid var(--linea-2);border-radius:var(--r);padding:16px 18px}.galerias h3{margin:0 0 4px;font:700 17px var(--display)}.galerias p{margin:0;font-size:14.5px;color:#33485F}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+</svg>
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="CampusIA"><span class="logo-m" aria-hidden="true">C</span><span>Campus<em>IA</em></span></a>
+<label class="sr" for="lang" data-t="idioma">Idioma</label><select id="lang" class="lang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div></header>
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow" data-t="eyebrow">UMH · UPEC · UNPHU</p>
+  <h1 data-t="h1" data-html>Apps de asignatura con IA, <em>hechas con su profesorado</em></h1>
+  <p class="lede" data-t="lede">Cada app parte de una asignatura real y la firma su profesorado junto a quien la desarrolla. Casos, simuladores, práctica espaciada y un tutor de IA que pregunta antes de explicar. Funcionan en el navegador, sin instalar nada, y son abiertas y citables.</p>
+  <ul class="puntos"><li><svg class="i"><use href="#i-check"/></svg><span data-t="p1" id="p1">94 apps de 3 universidades</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p2">Español, inglés y portugués</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p3">Tus datos se quedan en tu navegador</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p4">Código abierto (MIT) con DOI en Zenodo</span></li></ul>
+</section>
+
+<section class="aprende" aria-labelledby="apT">
+  <p class="eyebrow" data-t="apEy">Para el profesorado · AprendIA</p>
+  <h2 id="apT" data-t="apT" data-html>Aprende a usar la IA <em>como la usarán tus estudiantes</em></h2>
+  <p class="intro" data-t="apI">«Del prompt al DOI» es el curso tal como lo hemos impartido: cuatro sesiones en directo. AprendIA convierte esos mismos materiales y vídeos en una app con un tutor de IA socrático. No cambia lo que aprendes, sino cómo lo aprendes: igual que aprenderán tus estudiantes con la app de tu asignatura.</p>
+  <table class="cmp">
+    <thead><tr><th scope="col"><span class="sr" data-t="cA">Aspecto</span></th><th scope="col"><small data-t="cH1s">Cómo enseñamos</small><span data-t="cH1">Del prompt al DOI</span></th><th scope="col" class="nuevo"><small data-t="cH2s">Cómo enseñaremos</small><span data-t="cH2">AprendIA</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-t="r1">Formato</th><td data-t="r1a" data-col="Del prompt al DOI">Cuatro sesiones en directo de 2,5 h, con fecha y hora.</td><td class="nuevo" data-t="r1b" data-col="AprendIA">Cuatro retos, a tu ritmo y cuando quieras.</td></tr>
+      <tr><th scope="row" data-t="r2">Quién lleva el hilo</th><td data-t="r2a" data-col="Del prompt al DOI">El ponente explica y el grupo sigue.</td><td class="nuevo" data-t="r2b" data-col="AprendIA">Tú resuelves; el tutor pregunta antes de explicar.</td></tr>
+      <tr><th scope="row" data-t="r3">Los vídeos</th><td data-t="r3a" data-col="Del prompt al DOI">La grabación completa de cada sesión.</td><td class="nuevo" data-t="r3b" data-col="AprendIA">Píldoras cortas, cada una en el paso en que hace falta.</td></tr>
+      <tr><th scope="row" data-t="r4">Las dudas</th><td data-t="r4a" data-col="Del prompt al DOI">En el chat de la sesión o por correo, cuando se pueda.</td><td class="nuevo" data-t="r4b" data-col="AprendIA">En el momento, con un tutor que se apoya en los materiales del curso y no se los inventa.</td></tr>
+      <tr><th scope="row" data-t="r5">La IA</th><td data-t="r5a" data-col="Del prompt al DOI">Se explica y se muestra en pantalla.</td><td class="nuevo" data-t="r5b" data-col="AprendIA">La vives: en el primer reto comparas un chat abierto con un tutor estructurado.</td></tr>
+      <tr><th scope="row" data-t="r6">El resultado</th><td data-t="r6a" data-col="Del prompt al DOI">Tu app publicada con DOI, en la sesión 4.</td><td class="nuevo" data-t="r6b" data-col="AprendIA">Tu app publicada con DOI, en el reto 4 con ForjaIA; el código comprueba que está completa antes de entrar en la galería.</td></tr>
+    </tbody>
+  </table>
+  <p class="cierre" data-t="apC">Es lo que proponemos para tus asignaturas: no sustituir la clase, sino dar a cada estudiante un tutor que le haga pensar. Si lo vives primero como estudiante, sabrás qué pedirle a la app de tu asignatura.</p>
+  <div class="acciones"><a class="btn pri" id="apBtn" href="https://campusia-hub.github.io/aprendia/" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg><span data-t="apAbrir">Abrir AprendIA</span></a><a class="btn" href="https://fborrasumh.github.io/pdi_ia2027/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg><span data-t="apCurso">Ver «Del prompt al DOI»</span></a><span class="fecha" id="apFecha" data-t="apFecha">Disponible el 22 de diciembre de 2026</span></div>
+</section>
+
+<div class="bar"><h2 data-t="apps">Apps de asignatura</h2><label class="buscar"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr" data-t="buscarL">Buscar</span><input id="q" type="search" autocomplete="off" placeholder="Buscar por app, asignatura, código o profesorado"></label></div>
+<div class="galerias">
+  <div><h3 data-t="g1t">Galería curada</h3><p data-t="g1">Apps hechas en coautoría con el profesorado de cada asignatura. Son las que ves abajo.</p></div>
+  <div><h3 data-t="g2t">Galería del curso</h3><p data-t="g2">Apps que crean los participantes de «Del prompt al DOI» y AprendIA en su propio GitHub. Entran tras una comprobación automática, con el sello «Hecha en Del prompt al DOI». Pronto aquí.</p></div>
+</div>
+<div class="filtros" role="group" aria-label="Filtrar por universidad" id="filtros"></div>
+<div id="lista" aria-live="polite"></div>
+
+<section class="diseno" aria-labelledby="pT">
+  <h2 id="pT" data-t="pT">Portales por titulación</h2>
+  <p data-t="p0">Algunas titulaciones tienen su propio portal, con una app por asignatura de su plan de estudios.</p>
+  <div class="portales">
+    <a href="https://campusia-mastermedurgencias.github.io/" target="_blank" rel="noopener"><b>CampusIA MedUrgencias</b><span data-t="po1">Máster en Medicina de Urgencias-Emergencias · UMH</span></a>
+    <a href="https://campusia-masterclinicaquirurgica.github.io/" target="_blank" rel="noopener"><b>CampusIA Clínica y Quirúrgica</b><span data-t="po2">Máster en Investigación Clínica y Quirúrgica · UMH</span></a>
+    <a href="https://campusia-biotecnologia-bioingenieria.github.io/" target="_blank" rel="noopener"><b>CampusIA Biotecnología y Bioingeniería</b><span data-t="po3">Máster en Biotecnología y Bioingeniería · UMH</span></a>
+    <a href="https://campusia-emotionmaster.github.io/" target="_blank" rel="noopener"><b>CampusIA EMOTION</b><span data-t="po4">Máster Erasmus Mundus en Salud y Cuidado de la Piel</span></a>
+    <a href="https://campusia-unphu.github.io/" target="_blank" rel="noopener"><b>CampusIA UNPHU</b><span data-t="po5">Universidad Nacional Pedro Henríquez Ureña</span></a>
+    <a href="https://fborrasumh.github.io/ia/" target="_blank" rel="noopener"><b data-t="po6t">Herramientas IA para la academia</b><span data-t="po6">El catálogo completo, también de investigación y gestión</span></a>
+  </div>
+</section>
+
+<section class="diseno" aria-labelledby="dz">
+  <h2 id="dz" data-t="dzT">Cómo se usa la IA: un tutor estructurado, no un chat abierto</h2>
+  <p data-t="dz0">Las apps aplican el diseño de un ensayo aleatorizado con estudiantes de Física de Harvard, que aprendieron más y en menos tiempo con un tutor de IA estructurado que en una clase de aprendizaje activo (Kestin et al., 2025). Ese resultado no se ha comprobado en estas asignaturas. El diseño consiste en esto:</p>
+  <ol>
+    <li data-t="dz1">El tutor te lleva por cada problema paso a paso, en orden, y pregunta antes de explicar.</li>
+    <li data-t="dz2">Sus respuestas se apoyan en soluciones resueltas escritas de antemano y revisadas por el profesorado, así que no tiene que inventarlas.</li>
+    <li data-t="dz3">Lo que se puede comprobar (respuestas, cálculos, escalas, tiempos) lo comprueba el código, no la IA.</li>
+    <li data-t="dz4">Feedback inmediato y tu propio ritmo.</li>
+  </ol>
+  <p data-t="dz5" data-html>Referencia: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports</i>, 15, 17458. <a href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener">doi:10.1038/s41598-025-97652-6</a></p>
+</section>
+<section class="info" aria-label="Información">
+  <div><h3 data-t="i1t">¿Cómo se usan?</h3><p data-t="i1">Abre la app y empieza a practicar: casi todo funciona sin clave. Para activar el tutor de IA, añade tu propia clave (OpenAI, Google Gemini o Anthropic Claude); se guarda solo en tu navegador.</p></div>
+  <div><h3 data-t="i2t">¿Quién las hace?</h3><p data-t="i2">El profesorado de cada asignatura aporta el contenido y lo revisa; Fernando Borrás Rocher (UMH) las desarrolla. Todos firman como autores.</p></div>
+  <div><h3 data-t="i3t">¿Cómo se citan?</h3><p data-t="i3">Cada app tiene autores con ORCID y un DOI de Zenodo. Usa el botón «Cómo citar» de su ficha.</p></div>
+</section>
+</main>
+
+{{CLAVE}}
+<footer class="wrap">
+  <p><span data-t="footDev">Desarrollado por</span> <a href="https://github.com/fborrasumh" target="_blank" rel="noopener">@fborrasumh</a> · Universidad Miguel Hernández de Elche · <span data-t="footAct">Registro actualizado el</span> {{ACTUALIZADO}}</p>
+  <p class="aviso" data-t="footKey">Tu clave de IA se guarda en tu navegador y solo se envía al proveedor de IA que elijas.</p>
+  <p class="aviso" data-t="pie">CampusIA es una iniciativa de innovación docente. No es una web oficial de ninguna universidad. Cada aplicación es responsabilidad de sus autores y se distribuye con licencia MIT. Son herramientas de apoyo: no sustituyen a la clase ni al criterio del profesorado.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ══ Catálogo generado por herramientas/build_portal.py desde datos/. No editar a mano. ══ */
+const APPS = {{APPS}};
+const UNIS = {{UNIS}};
+/* AprendIA se publica el 22/12/2026: hasta entonces el botón queda desactivado. */
+const APRENDIA_DESDE = '2026-12-22';
+const RAMAS = {"Ciencias de la Salud": {"es": "Ciencias de la Salud", "en": "Health Sciences", "pt": "Ciências da Saúde"}, "Agroalimentaria": {"es": "Agroalimentaria", "en": "Agri-food", "pt": "Agroalimentar"}, "Ciencias": {"es": "Ciencias", "en": "Sciences", "pt": "Ciências"}, "Ciencias Sociales y Jurídicas": {"es": "Ciencias Sociales y Jurídicas", "en": "Social Sciences and Law", "pt": "Ciências Sociais e Jurídicas"}, "Ingeniería y Arquitectura": {"es": "Ingeniería y Arquitectura", "en": "Engineering and Architecture", "pt": "Engenharia e Arquitetura"}};
+const T = {
+  en: {"idioma": "Language", "eyebrow": "UMH · UPEC · UNPHU", "h1": "AI course apps, <em>made with their lecturers<\/em>", "lede": "Each app starts from a real course and is signed by its teaching staff together with its developer. Cases, simulators, spaced practice and an AI tutor that asks before it explains. They run in the browser with nothing to install, and are open and citable.", "p2": "Spanish, English and Portuguese", "p3": "Your data stays in your browser", "p4": "Open source (MIT) with a Zenodo DOI",
+    "apEy": "For teaching staff · AprendIA", "apT": "Learn to use AI <em>the way your students will<\/em>", "apI": "“From prompt to DOI” is the course as we have taught it: four live sessions. AprendIA turns those same materials and videos into an app with a Socratic AI tutor. It does not change what you learn, but how you learn it: the same way your students will learn with the app for your course.", "cA": "Aspect", "cH1s": "How we teach", "cH1": "From prompt to DOI", "cH2s": "How we will teach", "cH2": "AprendIA",
+    "r1": "Format", "r1a": "Four live sessions of 2.5 h, at a set date and time.", "r1b": "Four challenges, at your own pace, whenever you like.", "r2": "Who leads", "r2a": "The speaker explains and the group follows.", "r2b": "You solve; the tutor asks before it explains.", "r3": "The videos", "r3a": "The full recording of each session.", "r3b": "Short clips, each at the step where it is needed.", "r4": "Questions", "r4a": "In the session chat or by email, when possible.", "r4b": "On the spot, with a tutor grounded in the course materials that does not make them up.", "r5": "The AI", "r5a": "It is explained and shown on screen.", "r5b": "You experience it: in the first challenge you compare an open chat with a structured tutor.", "r6": "The outcome", "r6a": "Your app published with a DOI, in session 4.", "r6b": "Your app published with a DOI, in challenge 4 with ForjaIA; the code checks it is complete before it enters the gallery.",
+    "apC": "This is what we propose for your courses: not to replace the class, but to give every student a tutor that makes them think. If you live it first as a student, you will know what to ask of the app for your course.", "apAbrir": "Open AprendIA", "apCurso": "See “From prompt to DOI”", "apFecha": "Available on 22 December 2026",
+    "apps": "Course apps", "buscarL": "Search", "g1t": "Curated gallery", "g1": "Apps co-authored with the teaching staff of each course. They are the ones listed below.", "g2t": "Course gallery", "g2": "Apps built by participants of “From prompt to DOI” and AprendIA in their own GitHub. They join after an automatic check, with the “Made in From prompt to DOI” badge. Coming soon.",
+    "pT": "Portals by degree", "p0": "Some degrees have their own portal, with one app for each course in their curriculum.", "po1": "Master's in Urgent and Emergency Medicine · UMH", "po2": "Master's in Clinical and Surgical Research · UMH", "po3": "Master's in Biotechnology and Bioengineering · UMH", "po4": "Erasmus Mundus Master in Skin Health and Care", "po5": "Universidad Nacional Pedro Henríquez Ureña", "po6t": "AI tools for academia", "po6": "The full catalogue, including research and management",
+    "dzT": "How the AI is used: a structured tutor, not an open chat", "dz0": "The apps apply the design of a randomised trial with Harvard physics students, who learned more, in less time, with a structured AI tutor than in an active-learning class (Kestin et al., 2025). That result has not been tested in these courses. The design works like this:", "dz1": "The tutor takes you through each problem one step at a time, in order, and asks before it explains.", "dz2": "Its answers are anchored to worked solutions written in advance and reviewed by the teaching staff, so it does not have to make them up.", "dz3": "Whatever can be checked (answers, calculations, scales, timings) is checked by the code, not by the AI.", "dz4": "Immediate feedback and your own pace.", "dz5": "Reference: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports<\/i>, 15, 17458. <a href=\"https://doi.org/10.1038/s41598-025-97652-6\" target=\"_blank\" rel=\"noopener\">doi:10.1038/s41598-025-97652-6<\/a>",
+    "i1t": "How do I use them?", "i1": "Open the app and start practising: almost everything works without a key. To switch on the AI tutor, add your own key (OpenAI, Google Gemini or Anthropic Claude); it is stored only in your browser.", "i2t": "Who makes them?", "i2": "The teaching staff of each course provide and review the content; Fernando Borrás Rocher (UMH) develops them. All sign as authors.", "i3t": "How do I cite them?", "i3": "Each app has authors with ORCID and a Zenodo DOI. Use the “How to cite” button on its card.",
+    "footDev": "Developed by", "footAct": "Registry updated on", "footKey": "Your AI key is stored in your browser and is only sent to the AI provider you choose.", "pie": "CampusIA is a teaching-innovation initiative. It is not an official website of any university. Each application is the responsibility of its authors and is distributed under the MIT licence. They are support tools: they do not replace classes or the lecturers’ judgement."},
+  pt: {"idioma": "Idioma", "eyebrow": "UMH · UPEC · UNPHU", "h1": "Apps de unidade curricular com IA, <em>feitas com os seus docentes<\/em>", "lede": "Cada app parte de uma unidade curricular real e é assinada pelos seus docentes, juntamente com quem a desenvolve. Casos, simuladores, prática espaçada e um tutor de IA que pergunta antes de explicar. Funcionam no navegador, sem instalar nada, e são abertas e citáveis.", "p2": "Espanhol, inglês e português", "p3": "Os seus dados ficam no seu navegador", "p4": "Código aberto (MIT) com DOI no Zenodo",
+    "apEy": "Para docentes · AprendIA", "apT": "Aprenda a usar a IA <em>como a usarão os seus estudantes<\/em>", "apI": "«Do prompt ao DOI» é o curso tal como o lecionámos: quatro sessões ao vivo. O AprendIA transforma esses mesmos materiais e vídeos numa app com um tutor de IA socrático. Não muda o que aprende, mas como aprende: tal como os seus estudantes aprenderão com a app da sua unidade curricular.", "cA": "Aspeto", "cH1s": "Como ensinamos", "cH1": "Do prompt ao DOI", "cH2s": "Como ensinaremos", "cH2": "AprendIA",
+    "r1": "Formato", "r1a": "Quatro sessões ao vivo de 2,5 h, com data e hora.", "r1b": "Quatro desafios, ao seu ritmo, quando quiser.", "r2": "Quem conduz", "r2a": "O orador explica e o grupo acompanha.", "r2b": "Você resolve; o tutor pergunta antes de explicar.", "r3": "Os vídeos", "r3a": "A gravação completa de cada sessão.", "r3b": "Vídeos curtos, cada um no passo em que faz falta.", "r4": "As dúvidas", "r4a": "No chat da sessão ou por email, quando possível.", "r4b": "No momento, com um tutor que se apoia nos materiais do curso e não os inventa.", "r5": "A IA", "r5a": "É explicada e mostrada no ecrã.", "r5b": "Vive-a: no primeiro desafio compara um chat aberto com um tutor estruturado.", "r6": "O resultado", "r6a": "A sua app publicada com DOI, na sessão 4.", "r6b": "A sua app publicada com DOI, no desafio 4 com o ForjaIA; o código verifica que está completa antes de entrar na galeria.",
+    "apC": "É o que propomos para as suas unidades curriculares: não substituir a aula, mas dar a cada estudante um tutor que o faça pensar. Se o viver primeiro como estudante, saberá o que pedir à app da sua unidade curricular.", "apAbrir": "Abrir o AprendIA", "apCurso": "Ver «Do prompt ao DOI»", "apFecha": "Disponível a 22 de dezembro de 2026",
+    "apps": "Apps de unidade curricular", "buscarL": "Pesquisar", "g1t": "Galeria curada", "g1": "Apps feitas em coautoria com os docentes de cada unidade curricular. São as que vê abaixo.", "g2t": "Galeria do curso", "g2": "Apps criadas pelos participantes de «Do prompt ao DOI» e do AprendIA no seu próprio GitHub. Entram após uma verificação automática, com o selo «Feita em Do prompt ao DOI». Em breve aqui.",
+    "pT": "Portais por curso", "p0": "Alguns cursos têm o seu próprio portal, com uma app por unidade curricular do seu plano de estudos.", "po1": "Mestrado em Medicina de Urgência e Emergência · UMH", "po2": "Mestrado em Investigação Clínica e Cirúrgica · UMH", "po3": "Mestrado em Biotecnologia e Bioengenharia · UMH", "po4": "Mestrado Erasmus Mundus em Saúde e Cuidado da Pele", "po5": "Universidad Nacional Pedro Henríquez Ureña", "po6t": "Ferramentas de IA para a academia", "po6": "O catálogo completo, também de investigação e gestão",
+    "dzT": "Como a IA é usada: um tutor estruturado, não um chat aberto", "dz0": "As apps aplicam o desenho de um ensaio aleatorizado com estudantes de Física de Harvard, que aprenderam mais e em menos tempo com um tutor de IA estruturado do que numa aula de aprendizagem ativa (Kestin et al., 2025). Esse resultado não foi comprovado nestas unidades curriculares. O desenho consiste nisto:", "dz1": "O tutor acompanha cada problema passo a passo, por ordem, e pergunta antes de explicar.", "dz2": "As respostas apoiam-se em soluções resolvidas, escritas previamente e revistas pelos docentes, por isso não tem de as inventar.", "dz3": "O que se pode verificar (respostas, cálculos, escalas, tempos) é verificado pelo código, não pela IA.", "dz4": "Feedback imediato e o seu próprio ritmo.", "dz5": "Referência: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports<\/i>, 15, 17458. <a href=\"https://doi.org/10.1038/s41598-025-97652-6\" target=\"_blank\" rel=\"noopener\">doi:10.1038/s41598-025-97652-6<\/a>",
+    "i1t": "Como se usam?", "i1": "Abra a app e comece a praticar: quase tudo funciona sem chave. Para ativar o tutor de IA, adicione a sua própria chave (OpenAI, Google Gemini ou Anthropic Claude); fica guardada só no seu navegador.", "i2t": "Quem as faz?", "i2": "Os docentes de cada unidade curricular fornecem e revêem o conteúdo; Fernando Borrás Rocher (UMH) desenvolve-as. Todos assinam como autores.", "i3t": "Como se citam?", "i3": "Cada app tem autores com ORCID e um DOI do Zenodo. Use o botão «Como citar» da sua ficha.",
+    "footDev": "Desenvolvido por", "footAct": "Registo atualizado em", "footKey": "A sua chave de IA fica guardada no seu navegador e só é enviada ao fornecedor de IA que escolher.", "pie": "O CampusIA é uma iniciativa de inovação pedagógica. Não é um site oficial de nenhuma universidade. Cada aplicação é da responsabilidade dos seus autores e distribui-se com licença MIT. São ferramentas de apoio: não substituem as aulas nem o critério dos docentes."}
+};
+const UI = {
+  es: {"abrir": "Abrir la app", "codigoR": "Código", "citar": "Cómo citar", "copiado": "Cita copiada", "vacio": "Ninguna app coincide con la búsqueda.", "autores": "Autores", "todo": "Ver las {n} personas", "ph": "Buscar por app, asignatura, código o profesorado", "todas": "Todas", "apps": "apps", "apps1": "app", "asigC": "Asignatura {c}", "deTit": "App de titulación", "p1": "{n} apps de {u} universidades"},
+  en: {"abrir": "Open the app", "codigoR": "Code", "citar": "How to cite", "copiado": "Citation copied", "vacio": "No app matches your search.", "autores": "Authors", "todo": "Show all {n} people", "ph": "Search by app, course, code or lecturer", "todas": "All", "apps": "apps", "apps1": "app", "asigC": "Course {c}", "deTit": "Degree-wide app", "p1": "{n} apps from {u} universities"},
+  pt: {"abrir": "Abrir a app", "codigoR": "Código", "citar": "Como citar", "copiado": "Citação copiada", "vacio": "Nenhuma app corresponde à pesquisa.", "autores": "Autores", "todo": "Ver as {n} pessoas", "ph": "Pesquisar por app, unidade curricular, código ou docente", "todas": "Todas", "apps": "apps", "apps1": "app", "asigC": "Unidade curricular {c}", "deTit": "App de curso", "p1": "{n} apps de {u} universidades"}
+};
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+let L = (new URLSearchParams(location.search).get('lang')) || (() => { try { return localStorage.getItem('campusia_hub_lang'); } catch { return null; } })() || 'es'; if (!['es', 'en', 'pt'].includes(L)) L = 'es';
+let U = 'todas';
+const tx = k => UI[L][k];
+const ORIG = {}; document.querySelectorAll('[data-t]').forEach(el => ORIG[el.dataset.t] = el.innerHTML);
+function cita(a) {
+  const xs = a.autores.map(x => x.cita), y = L === 'es' ? ' y ' : L === 'pt' ? ' e ' : ' & ';
+  const au = xs.length > 1 ? xs.slice(0, -1).join(', ') + y + xs[xs.length - 1] : xs[0];
+  return `${au}. ${a.nombre} [Software]. ${a.doi ? 'https://doi.org/' + a.doi : a.repo}`;
+}
+const n = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function persona(x) { return `<li><b>${esc(x.n)}</b>${x.orcid ? ` · <a href="https://orcid.org/${esc(x.orcid)}" target="_blank" rel="noopener">ORCID ${esc(x.orcid)}</a>` : ''}</li>`; }
+function personas(xs) {
+  if (xs.length <= 6) return xs.map(persona).join('');
+  return xs.slice(0, 3).map(persona).join('') + `<li><details><summary>${esc(tx('todo').replace('{n}', xs.length))}</summary><ul>${xs.slice(3).map(persona).join('')}</ul></details></li>`;
+}
+function tarjeta(a) {
+  const sub = a.ambito === 'asignatura' ? `${a.asig}${a.codigo ? ' · ' + tx('asigC').replace('{c}', a.codigo) : ''}` : tx('deTit');
+  return `<article class="app"><div class="app-h"><span class="app-ico" style="--c:${a.color}"><svg class="i"><use href="#i-target"/></svg></span><div><h3>${esc(a.nombre)}</h3><p class="asig">${esc(sub)}</p></div></div>
+    <p class="tit">${esc(a.tit)}</p>
+    <div class="chips"><span class="chip" title="${esc(UNIS[a.uni] || '')}">${esc(a.uni)}</span><span class="chip">${esc(RAMAS[a.rama][L])}</span><span class="chip ok">es · en · pt</span></div>
+    ${a.desc[L] ? `<p class="desc">${esc(a.desc[L])}</p>` : ''}
+    <p class="autores-t">${esc(tx('autores'))}</p>
+    <ul class="autores">${personas(a.autores)}</ul>
+    ${a.doi ? `<p class="doi">DOI <a href="https://doi.org/${esc(a.doi)}" target="_blank" rel="noopener">${esc(a.doi)}</a> · MIT</p>` : ''}
+    <div class="acciones"><a class="btn pri" href="${esc(a.url)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>${esc(tx('abrir'))}</a><a class="btn" href="${esc(a.repo)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>${esc(tx('codigoR'))}</a><button class="btn" type="button" data-cita="${esc(a.id)}"><svg class="i"><use href="#i-copy"/></svg>${esc(tx('citar'))}</button></div></article>`;
+}
+function aprendia() {
+  const listo = new Date().toISOString().slice(0, 10) >= APRENDIA_DESDE;
+  const b = $('apBtn');
+  if (listo) { b.removeAttribute('aria-disabled'); b.removeAttribute('tabindex'); $('apFecha').hidden = true; }
+  else { b.setAttribute('aria-disabled', 'true'); b.setAttribute('tabindex', '-1'); }
+}
+function pinta() {
+  document.documentElement.lang = L; $('lang').value = L;
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; const v = L === 'es' ? ORIG[k] : T[L][k]; if (v !== undefined) el.innerHTML = el.hasAttribute('data-html') || L === 'es' ? v : esc(v); });
+  const cH1 = L === 'es' ? 'Del prompt al DOI' : T[L].cH1, cH2 = L === 'es' ? 'AprendIA' : T[L].cH2;
+  document.querySelectorAll('.cmp td').forEach((td, i) => { td.dataset.col = i % 2 ? cH2 : cH1; });
+  $('p1').textContent = tx('p1').replace('{n}', APPS.length).replace('{u}', Object.keys(UNIS).length);
+  $('q').placeholder = tx('ph');
+  document.querySelectorAll('.clave[data-lang]').forEach(sec => { sec.hidden = sec.dataset.lang !== L; });
+  $('filtros').innerHTML = ['todas'].concat(Object.keys(UNIS)).map(u => `<button type="button" data-u="${u}" aria-pressed="${U === u}"${u !== 'todas' ? ` title="${esc(UNIS[u])}"` : ''}>${esc(u === 'todas' ? tx('todas') : u)} <small>(${u === 'todas' ? APPS.length : APPS.filter(a => a.uni === u).length})</small></button>`).join('');
+  const q = n($('q').value.trim());
+  const vis = APPS.filter(a => (U === 'todas' || a.uni === U) && (!q || n([a.nombre, a.asig, a.codigo, a.tit, a.uni, RAMAS[a.rama][L], a.desc[L], a.autores.map(x => x.n).join(' ')].join(' ')).includes(q)));
+  $('lista').innerHTML = vis.length ? Object.keys(RAMAS).map(r => { const xs = vis.filter(a => a.rama === r).sort((x, y) => x.nombre.localeCompare(y.nombre, 'es')); if (!xs.length) return '';
+      return `<div class="grupo"><h3>${esc(RAMAS[r][L])}</h3><span>${xs.length} ${esc(tx(xs.length === 1 ? 'apps1' : 'apps'))}</span></div><div class="grid">${xs.map(tarjeta).join('')}</div>`; }).join('')
+    : `<p class="vacio">${esc(tx('vacio'))}</p>`;
+}
+$('lang').onchange = e => { L = e.target.value; try { localStorage.setItem('campusia_hub_lang', L); } catch {} pinta(); };
+$('q').oninput = pinta;
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-u]'); if (f) { U = f.dataset.u; pinta(); const b = document.querySelector(`[data-u="${U}"]`); if (b) b.focus(); return; }
+  const b = e.target.closest('[data-cita]'); if (!b) return; const a = APPS.find(x => x.id === b.dataset.cita), c = cita(a);
+  try { await navigator.clipboard.writeText(c); toast(tx('copiado') + ': ' + c); } catch { prompt(tx('citar'), c); } });
+let _t; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(_t); _t = setTimeout(() => t.classList.remove('on'), 5000); }
+document.querySelectorAll(".clave").forEach(sec => {
+  sec.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+    sec.querySelectorAll("[data-tab]").forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
+    sec.querySelectorAll("[data-panel]").forEach(pn => { pn.hidden = pn.dataset.panel !== b.dataset.tab; });
+  }));
+  sec.querySelectorAll("button[data-prov]").forEach(b => b.addEventListener("click", () => {
+    sec.querySelectorAll("button[data-prov]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    sec.querySelectorAll(".escalera").forEach(e => { e.hidden = e.dataset.prov !== b.dataset.prov; });
+  }));
+});
+aprendia(); pinta();
+</script>
+</body></html>
