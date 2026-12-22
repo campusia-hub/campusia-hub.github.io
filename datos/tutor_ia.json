@@ -1,0 +1,201 @@
+{
+ "descripcion": "Asignaturas con tutor de IA estructurado (recibe la solución resuelta y no la revela). Se muestran como ejemplos en la portada. «extra»: apps que aún no están en el registro de campusia-hub/aprendia; al incorporarse allí, se ignoran aquí.",
+ "grupos": [
+  {
+   "tit": {
+    "es": "Máster en Investigación Clínica y Quirúrgica",
+    "en": "Master's in Clinical and Surgical Research",
+    "pt": "Mestrado em Investigação Clínica e Cirúrgica"
+   },
+   "uni": "UMH",
+   "portal": "https://campusia-masterclinicaquirurgica.github.io/",
+   "apps": [
+    {
+     "id": "umh617",
+     "lema": {
+      "es": "De la duda clínica al dato que la responde",
+      "en": "From clinical doubt to the data that answer it",
+      "pt": "Da dúvida clínica ao dado que a responde"
+     }
+    },
+    {
+     "id": "umh618",
+     "lema": {
+      "es": "De la pregunta a la búsqueda que la responde",
+      "en": "From the question to the search that answers it",
+      "pt": "Da pergunta à pesquisa que lhe responde"
+     }
+    }
+   ]
+  },
+  {
+   "tit": {
+    "es": "Máster en Medicina de Urgencias-Emergencias",
+    "en": "Master's in Urgent and Emergency Medicine",
+    "pt": "Mestrado em Medicina de Urgência e Emergência"
+   },
+   "uni": "UMH",
+   "portal": "https://campusia-mastermedurgencias.github.io/",
+   "apps": [
+    {
+     "id": "umh3645",
+     "lema": {
+      "es": "Decidir bien cuando no hay tiempo",
+      "en": "Deciding well when there is no time",
+      "pt": "Decidir bem quando não há tempo"
+     }
+    }
+   ]
+  },
+  {
+   "tit": {
+    "es": "Máster en Biotecnología y Bioingeniería",
+    "en": "Master's in Biotechnology and Bioengineering",
+    "pt": "Mestrado em Biotecnologia e Bioengenharia"
+   },
+   "uni": "UMH",
+   "portal": "https://campusia-biotecnologia-bioingenieria.github.io/",
+   "apps": [
+    {
+     "id": "umh3615",
+     "lema": {
+      "es": "De la poyata a la convocatoria, la patente y la empresa",
+      "en": "From the bench to the funding call, the patent and the company",
+      "pt": "Da bancada ao concurso, à patente e à empresa"
+     }
+    }
+   ]
+  },
+  {
+   "tit": {
+    "es": "Máster Erasmus Mundus EMOTION, Salud y Cuidado de la Piel",
+    "en": "Erasmus Mundus Master EMOTION, Skin Health and Care",
+    "pt": "Mestrado Erasmus Mundus EMOTION, Saúde e Cuidado da Pele"
+   },
+   "uni": "UMH",
+   "portal": "https://campusia-emotionmaster.github.io/",
+   "apps": [
+    {
+     "id": "umh8694",
+     "lema": {
+      "es": "La piel, capa a capa y función a función",
+      "en": "The skin, layer by layer and function by function",
+      "pt": "A pele, camada a camada e função a função"
+     }
+    },
+    {
+     "id": "umh8696",
+     "lema": {
+      "es": "Los datos de la piel, del histograma a la epidemiología",
+      "en": "Skin data, from the histogram to epidemiology",
+      "pt": "Os dados da pele, do histograma à epidemiologia"
+     }
+    },
+    {
+     "id": "umh8708",
+     "lema": {
+      "es": "Del hallazgo al producto, para el cuidado de la piel",
+      "en": "From hit to product, for skin care",
+      "pt": "Da descoberta ao produto, para o cuidado da pele"
+     }
+    },
+    {
+     "id": "umh8709",
+     "lema": {
+      "es": "De la muestra al resultado, en el análisis de cosméticos",
+      "en": "From sample to result, in cosmetics analysis",
+      "pt": "Da amostra ao resultado, na análise de cosméticos"
+     }
+    },
+    {
+     "id": "umh8710",
+     "lema": {
+      "es": "Del ensayo al resultado, en los modelos de piel in vitro",
+      "en": "From assay to result, with in vitro skin models",
+      "pt": "Do ensaio ao resultado, nos modelos de pele in vitro"
+     }
+    }
+   ]
+  },
+  {
+   "tit": {
+    "es": "Odontología e Ingeniería Civil",
+    "en": "Dentistry and Civil Engineering",
+    "pt": "Odontologia e Engenharia Civil"
+   },
+   "uni": "UNPHU",
+   "portal": "https://campusia-unphu.github.io/",
+   "apps": [
+    {
+     "id": "odo105",
+     "lema": {
+      "es": "Trece casos guiados, de la historia de la profesión a la clínica",
+      "en": "Thirteen guided cases, from the history of the profession to the clinic",
+      "pt": "Treze casos guiados, da história da profissão à clínica"
+     }
+    },
+    {
+     "id": "mat330",
+     "lema": {
+      "es": "Estadística paso a paso, con un tutor que no te da la respuesta",
+      "en": "Statistics step by step, with a tutor that won’t give you the answer",
+      "pt": "Estatística passo a passo, com um tutor que não lhe dá a resposta"
+     }
+    }
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "id": "umh618",
+   "nombre": "umh618",
+   "url": "https://campusia-masterclinicaquirurgica.github.io/umh618/",
+   "repo": "https://github.com/campusia-masterclinicaquirurgica/umh618",
+   "doi": "",
+   "universidad": "UMH",
+   "titulacion": "Máster Universitario en Investigación Clínica y Quirúrgica",
+   "asignatura": "Documentación científica avanzada",
+   "codigo": "618",
+   "rama": "Ciencias de la Salud",
+   "ambito": "asignatura",
+   "autores": [
+    {
+     "nombre": "Fernando Borrás Rocher",
+     "orcid": "0000-0002-5519-4573",
+     "afiliacion": "Universidad Miguel Hernández de Elche"
+    },
+    {
+     "nombre": "Enrique Perdiguero Gil",
+     "orcid": "0000-0003-0870-3512",
+     "afiliacion": "Universidad Miguel Hernández de Elche"
+    },
+    {
+     "nombre": "Elsa López Pintor",
+     "orcid": "0000-0003-0937-5725",
+     "afiliacion": "Universidad Miguel Hernández de Elche"
+    },
+    {
+     "nombre": "Elisa Chilet Rosell",
+     "orcid": "0000-0002-9091-7255",
+     "afiliacion": "Universidad Miguel Hernández de Elche"
+    },
+    {
+     "nombre": "Blanca Juana Lumbreras Lacarra",
+     "orcid": "0000-0003-1665-0860",
+     "afiliacion": "Universidad Miguel Hernández de Elche"
+    }
+   ],
+   "idiomas": [
+    "es",
+    "en",
+    "pt"
+   ],
+   "galeria": "curada",
+   "desc": {
+    "es": "Siete laboratorios sobre búsqueda bibliográfica, un buscador conectado a PubMed y editores para el informe de búsqueda y el proyecto de investigación.",
+    "en": "Seven labs on literature searching, a search tool connected to PubMed, and editors for the search report and the research project.",
+    "pt": "Sete laboratórios sobre pesquisa bibliográfica, um motor de busca ligado ao PubMed e editores para o relatório de pesquisa e o projeto de investigação."
+   }
+  }
+ ]
+}
